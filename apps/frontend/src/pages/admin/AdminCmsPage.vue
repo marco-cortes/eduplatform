@@ -103,45 +103,49 @@
       >
         <div
           v-if="pageModalOpen"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="pageModalOpen = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
-          <h3 class="text-lg font-semibold text-slate-900 mb-4">{{ editingPage ? $t('admin.editPage') : $t('admin.addPage') }}</h3>
-          <form @submit.prevent="savePage" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.cmsSlug') }} * (a-z, 0-9, -, /)</label>
-              <input
-                v-model="pageForm.slug"
-                type="text"
-                required
-                :disabled="!!editingPage"
-                placeholder="about-us"
-                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-slate-100"
-              />
+          <div class="relative bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="text-lg font-semibold text-slate-900">{{ editingPage ? $t('admin.editPage') : $t('admin.addPage') }}</h3>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.title') }} *</label>
-              <input v-model="pageForm.title" type="text" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.cmsContent') }} * (HTML)</label>
-              <textarea v-model="pageForm.content" rows="10" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 font-mono text-sm" placeholder="<p>Your content here...</p>" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.cmsMetaDescription') }}</label>
-              <textarea v-model="pageForm.metaDescription" rows="2" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
-            </div>
-            <div class="flex items-center gap-2">
-              <input v-model="pageForm.published" type="checkbox" id="page-published" class="rounded" />
-              <label for="page-published" class="text-sm font-medium text-slate-700">{{ $t('admin.cmsPublished') }}</label>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="pageModalOpen = false">{{ $t('common.cancel') }}</button>
-              <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
-            </div>
-          </form>
+            <form @submit.prevent="savePage" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.cmsSlug') }} * (a-z, 0-9, -, /)</label>
+                  <input
+                    v-model="pageForm.slug"
+                    type="text"
+                    required
+                    :disabled="!!editingPage"
+                    placeholder="about-us"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-slate-100"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.title') }} *</label>
+                  <input v-model="pageForm.title" type="text" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.cmsContent') }} * (HTML)</label>
+                  <textarea v-model="pageForm.content" rows="10" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 font-mono text-sm" placeholder="<p>Your content here...</p>" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.cmsMetaDescription') }}</label>
+                  <textarea v-model="pageForm.metaDescription" rows="2" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <input v-model="pageForm.published" type="checkbox" id="page-published" class="rounded" />
+                  <label for="page-published" class="text-sm font-medium text-slate-700">{{ $t('admin.cmsPublished') }}</label>
+                </div>
+              </div>
+              <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
+                <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="pageModalOpen = false">{{ $t('common.cancel') }}</button>
+                <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
+              </div>
+            </form>
           </div>
         </div>
       </Transition>
@@ -163,6 +167,7 @@
 import { ref, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminApi, type CmsPage } from "@/services/admin.service";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 
 const { t: $t } = useI18n();
@@ -175,6 +180,7 @@ const error = ref("");
 const saving = ref(false);
 
 const pageModalOpen = ref(false);
+useBodyScrollLock(pageModalOpen);
 const editingPage = ref<CmsPage | null>(null);
 const pageForm = ref({
   slug: "",

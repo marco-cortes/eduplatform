@@ -7,3 +7,32 @@
     @apply bg-slate-50 text-slate-900 antialiased;
   }
 }
+
+/* Scroll discreto en modales: barra fina, no a todo el alto, despegada del borde derecho */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 225) transparent;
+  padding-right: 1.25rem; /* despegado del borde derecho, más dentro del modal */
+  box-sizing: border-box;
+}
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0 3px 3px 0;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);
+  border-radius: 3px;
+}
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184);
+}

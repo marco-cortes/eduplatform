@@ -91,13 +91,16 @@
       >
         <div
           v-if="bannerModalOpen"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="bannerModalOpen = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
-              <h3 class="text-lg font-semibold text-slate-900 mb-4">{{ editingBanner ? $t('admin.editBanner') : $t('admin.addBanner') }}</h3>
-              <form @submit.prevent="saveBanner" class="space-y-4">
+          <div class="relative bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="text-lg font-semibold text-slate-900">{{ editingBanner ? $t('admin.editBanner') : $t('admin.addBanner') }}</h3>
+            </div>
+            <form @submit.prevent="saveBanner" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 space-y-4">
                 <div>
                   <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.bannerTitle') }} *</label>
                   <input v-model="bannerForm.title" type="text" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
@@ -159,11 +162,12 @@
                   <input v-model="bannerForm.active" type="checkbox" id="banner-active" class="rounded" />
                   <label for="banner-active" class="text-sm font-medium text-slate-700">Active</label>
                 </div>
-                <div class="flex justify-end gap-2 pt-2">
-                  <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="bannerModalOpen = false">{{ $t('common.cancel') }}</button>
-                  <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
-                </div>
-              </form>
+              </div>
+              <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
+                <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="bannerModalOpen = false">{{ $t('common.cancel') }}</button>
+                <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
+              </div>
+            </form>
           </div>
         </div>
       </Transition>
@@ -185,6 +189,7 @@
 import { ref, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminApi, type Banner } from "@/services/admin.service";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 
 const { t: $t } = useI18n();
@@ -195,6 +200,7 @@ const error = ref("");
 const saving = ref(false);
 
 const bannerModalOpen = ref(false);
+useBodyScrollLock(bannerModalOpen);
 const editingBanner = ref<Banner | null>(null);
 const bannerForm = ref({
   title: "",

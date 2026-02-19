@@ -685,25 +685,29 @@
       <Teleport to="body">
         <div
           v-if="sectionDialog.open && sectionDialog.mode === 'add'"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="sectionDialog.open = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-            <h3 class="font-semibold text-lg text-slate-900 mb-4">{{ $t('course.addSection') || 'Agregar sección' }}</h3>
-            <div class="space-y-4">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.sectionTitle') || 'Título' }} *</label>
-                <input
-                  v-model="sectionDialog.title"
-                  type="text"
-                  maxlength="200"
-                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-                  :placeholder="$t('course.sectionTitlePrompt') || 'Nombre de la sección'"
-                />
+          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="font-semibold text-lg text-slate-900">{{ $t('course.addSection') || 'Agregar sección' }}</h3>
+            </div>
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.sectionTitle') || 'Título' }} *</label>
+                  <input
+                    v-model="sectionDialog.title"
+                    type="text"
+                    maxlength="200"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                    :placeholder="$t('course.sectionTitlePrompt') || 'Nombre de la sección'"
+                  />
+                </div>
               </div>
             </div>
-            <div class="flex justify-end gap-2 mt-6">
+            <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
               <button type="button" class="px-4 py-2 text-slate-600 hover:text-slate-800 font-medium" @click="sectionDialog.open = false">
                 {{ $t('common.cancel') }}
               </button>
@@ -724,24 +728,28 @@
       <Teleport to="body">
         <div
           v-if="sectionDialog.open && sectionDialog.mode === 'edit'"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="sectionDialog.open = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-            <h3 class="font-semibold text-lg text-slate-900 mb-4">{{ $t('course.editSection') || 'Editar sección' }}</h3>
-            <div class="space-y-4">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.sectionTitle') || 'Título' }} *</label>
-                <input
-                  v-model="sectionDialog.title"
-                  type="text"
-                  maxlength="200"
-                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-                />
+          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="font-semibold text-lg text-slate-900">{{ $t('course.editSection') || 'Editar sección' }}</h3>
+            </div>
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.sectionTitle') || 'Título' }} *</label>
+                  <input
+                    v-model="sectionDialog.title"
+                    type="text"
+                    maxlength="200"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
               </div>
             </div>
-            <div class="flex justify-end gap-2 mt-6">
+            <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
               <button type="button" class="px-4 py-2 text-slate-600 hover:text-slate-800 font-medium" @click="sectionDialog.open = false">
                 {{ $t('common.cancel') }}
               </button>
@@ -762,15 +770,18 @@
       <Teleport to="body">
         <div
           v-if="lessonDialog.open"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="lessonDialog.open = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-lg w-full p-6 my-8">
-            <h3 class="font-semibold text-lg text-slate-900 mb-4">
-              {{ lessonDialog.mode === 'edit' ? ($t('course.editLesson') || 'Editar lección') : ($t('course.addLesson') || 'Agregar lección') }}
-            </h3>
-            <div class="space-y-4">
+          <div class="relative bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="font-semibold text-lg text-slate-900">
+                {{ lessonDialog.mode === 'edit' ? ($t('course.editLesson') || 'Editar lección') : ($t('course.addLesson') || 'Agregar lección') }}
+              </h3>
+            </div>
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+              <div class="space-y-4">
               <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.title') }} *</label>
                 <input
@@ -896,7 +907,8 @@
                 </div>
               </div>
             </div>
-            <div class="flex justify-end gap-2 mt-6">
+            </div>
+            <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
               <button type="button" class="px-4 py-2 text-slate-600 hover:text-slate-800 font-medium" @click="closeLessonDialog">
                 {{ $t('common.cancel') }}
               </button>
@@ -917,12 +929,12 @@
       <Teleport to="body">
         <div
           v-if="videoPreviewLesson"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="videoPreviewLesson = null"
         >
           <div class="absolute inset-0 bg-black/70" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-4xl w-full overflow-hidden">
-            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+          <div class="relative bg-white rounded-xl shadow-xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 p-4 border-b border-slate-200 flex items-center justify-between">
               <h3 class="font-semibold text-slate-900">{{ videoPreviewLesson.title }}</h3>
               <button
                 type="button"
@@ -935,7 +947,7 @@
                 </svg>
               </button>
             </div>
-            <div class="p-4">
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-4">
               <p v-if="videoPreviewLesson.description" class="text-sm text-slate-600 mb-4">{{ videoPreviewLesson.description }}</p>
               <div class="rounded-xl overflow-hidden shadow-lg ring-1 ring-slate-200 bg-slate-900 aspect-video">
                 <video
@@ -994,15 +1006,18 @@
       <Teleport to="body">
         <div
           v-if="quizDialog.open"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="quizDialog.open = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
-            <h3 class="font-semibold text-lg text-slate-900 mb-4">
-              {{ quizDialog.mode === 'edit' ? ($t('course.editQuiz') || 'Editar quiz') : ($t('course.addQuiz') || 'Agregar quiz') }}
-            </h3>
-            <div class="space-y-4">
+          <div class="relative bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="font-semibold text-lg text-slate-900">
+                {{ quizDialog.mode === 'edit' ? ($t('course.editQuiz') || 'Editar quiz') : ($t('course.addQuiz') || 'Agregar quiz') }}
+              </h3>
+            </div>
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+              <div class="space-y-4">
               <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.title') }} *</label>
                 <input
@@ -1068,7 +1083,7 @@
                     <template v-else>
                       <div class="space-y-2">
                         <span class="text-xs text-slate-600">{{ $t('course.optionPlaceholder') }}s ({{ $t('course.correctAnswer') }} = índice)</span>
-                        <div v-for="(opt, oIdx) in q.options" :key="oIdx" class="flex gap-2 items-center">
+                        <div v-for="(_opt, oIdx) in q.options" :key="oIdx" class="flex gap-2 items-center">
                           <input
                             v-model="q.options[oIdx]"
                             type="text"
@@ -1155,7 +1170,7 @@
                     </template>
                     <template v-else>
                       <div class="space-y-2">
-                        <div v-for="(opt, oIdx) in quizDialog.newQuestionOptions" :key="oIdx" class="flex gap-2">
+                        <div v-for="(_opt, oIdx) in quizDialog.newQuestionOptions" :key="oIdx" class="flex gap-2">
                           <input v-model="quizDialog.newQuestionOptions[oIdx]" type="text" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm" :placeholder="$t('course.optionPlaceholder') + ' ' + (oIdx + 1)" />
                           <label class="flex items-center gap-1"><input type="radio" :value="String(oIdx)" v-model="quizDialog.newQuestionCorrect" /> {{ $t('course.correctAnswer') }}</label>
                         </div>
@@ -1174,7 +1189,8 @@
                 </template>
               </div>
             </div>
-            <div class="flex justify-end gap-2 mt-6">
+            </div>
+            <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
               <button type="button" class="px-4 py-2 text-slate-600 hover:text-slate-800 font-medium" @click="closeQuizDialog">
                 {{ $t('common.cancel') }}
               </button>
@@ -1220,6 +1236,7 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 import { courseService, type CourseWithStructure, type CourseSection, type CourseQuizWithQuestions, type QuizQuestion } from "@/services/course.service";
 import { mediaService } from "@/services/media.service";
@@ -1329,6 +1346,15 @@ const lessonVideoInputRef = ref<HTMLInputElement | null>(null);
 const lessonResourceInputRef = ref<HTMLInputElement | null>(null);
 
 const videoPreviewLesson = ref<{ id: string; title: string; description?: string | null; videoUrl?: string | null } | null>(null);
+
+const anyModalOpen = computed(
+  () =>
+    sectionDialog.value.open ||
+    lessonDialog.value.open ||
+    quizDialog.value.open ||
+    !!videoPreviewLesson.value
+);
+useBodyScrollLock(anyModalOpen);
 
 const form = ref({
   title: "",

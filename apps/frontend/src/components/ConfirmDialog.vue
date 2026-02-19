@@ -10,18 +10,22 @@
     >
       <div
         v-if="open"
-        class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-hidden"
         @click.self="$emit('cancel')"
       >
         <div class="absolute inset-0 bg-black/50" aria-hidden="true" />
         <div
-          class="relative bg-white rounded-xl shadow-xl max-w-sm w-full p-6"
+          class="relative bg-white rounded-xl shadow-xl max-w-sm w-full max-h-[90vh] flex flex-col overflow-hidden"
           role="dialog"
           aria-modal="true"
         >
-          <h3 class="font-semibold text-lg text-slate-900 mb-2">{{ title }}</h3>
-          <p v-if="message" class="text-slate-600 text-sm mb-4">{{ message }}</p>
-          <div class="flex gap-3 justify-end mt-4">
+          <div class="shrink-0 px-6 pt-6">
+            <h3 class="font-semibold text-lg text-slate-900">{{ title }}</h3>
+          </div>
+          <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+            <p v-if="message" class="text-slate-600 text-sm">{{ message }}</p>
+          </div>
+          <div class="shrink-0 flex gap-3 justify-end px-6 pb-6 pt-2">
             <button
               type="button"
               @click="$emit('cancel')"
@@ -49,7 +53,10 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(
+import { computed } from "vue";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
+
+const props = withDefaults(
   defineProps<{
     open: boolean;
     title: string;
@@ -64,6 +71,8 @@ withDefaults(
     variant: "danger",
   }
 );
+
+useBodyScrollLock(computed(() => props.open));
 
 defineEmits<{
   confirm: [];

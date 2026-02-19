@@ -107,14 +107,18 @@
       >
         <div
           v-if="showLogoutModal"
-          class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          class="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-hidden"
           @click.self="showLogoutModal = false"
         >
           <div class="absolute inset-0 bg-black/50" aria-hidden="true" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-sm w-full p-6">
-            <h3 class="font-semibold text-lg text-slate-900 mb-2">{{ $t('logout.title') }}</h3>
-            <p class="text-slate-600 text-sm mb-6">{{ $t('logout.confirm') }}</p>
-            <div class="flex gap-3 justify-end">
+          <div class="relative bg-white rounded-xl shadow-xl max-w-sm w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="font-semibold text-lg text-slate-900">{{ $t('logout.title') }}</h3>
+            </div>
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+              <p class="text-slate-600 text-sm">{{ $t('logout.confirm') }}</p>
+            </div>
+            <div class="shrink-0 flex gap-3 justify-end px-6 pb-6 pt-2">
               <button
                 type="button"
                 @click="showLogoutModal = false"
@@ -142,12 +146,14 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 import { authService } from "@/services/auth.service";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 
 const authStore = useAuthStore();
 const router = useRouter();
 
 const open = ref(false);
 const showLogoutModal = ref(false);
+useBodyScrollLock(showLogoutModal);
 const containerRef = ref<HTMLElement | null>(null);
 const avatarUrl = ref("");
 const displayName = ref("");

@@ -142,18 +142,18 @@
     <Teleport to="body">
       <div
         v-if="showDetail"
-        class="fixed inset-0 z-50 overflow-y-auto"
+        class="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4"
         aria-modal="true"
         role="dialog"
         @click.self="closeDetail"
       >
-        <div class="flex min-h-full items-center justify-center p-4">
+        <div class="flex min-h-full w-full items-center justify-center">
           <div class="fixed inset-0 bg-black/50 transition-opacity" @click="closeDetail" />
           <div
-            class="relative bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2 border-slate-200"
+            class="relative bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border-2 border-slate-200"
             @click.stop
           >
-            <div v-if="detailLoading" class="p-12">
+            <div v-if="detailLoading" class="p-12 flex-1 flex items-center justify-center">
               <div class="flex flex-col items-center gap-4">
                 <div class="h-16 w-16 rounded-full bg-slate-200 animate-pulse" />
                 <div class="h-4 w-32 rounded bg-slate-200 animate-pulse" />
@@ -161,7 +161,7 @@
               </div>
             </div>
             <template v-else-if="selectedDetail">
-              <div class="p-6 border-b border-slate-200 bg-gradient-to-r from-amber-50/50 to-white">
+              <div class="shrink-0 p-6 border-b border-slate-200 bg-gradient-to-r from-amber-50/50 to-white">
                 <div class="flex items-start gap-4">
                   <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 text-lg font-bold">
                     {{ (selectedDetail.displayName || selectedDetail.email || '?').charAt(0).toUpperCase() }}
@@ -201,7 +201,7 @@
                 </div>
               </div>
 
-              <div class="p-6 space-y-5">
+              <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 space-y-5">
                 <div class="rounded-lg bg-slate-50/80 p-4">
                   <h3 class="flex items-center gap-2 text-sm font-semibold text-slate-700">
                     <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -267,7 +267,7 @@
                 </div>
               </div>
 
-              <div v-if="selectedDetail.status === 'pending'" class="p-6 border-t border-slate-200 flex gap-3 bg-slate-50/50">
+              <div v-if="selectedDetail.status === 'pending'" class="shrink-0 p-6 border-t border-slate-200 flex gap-3 bg-slate-50/50">
                 <button
                   type="button"
                   class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 disabled:opacity-50 transition-colors"
@@ -292,7 +292,7 @@
                 </button>
               </div>
 
-              <div v-if="showRejectInput" class="p-6 border-t border-slate-200 space-y-4 bg-red-50/30">
+              <div v-if="showRejectInput" class="shrink-0 p-6 border-t border-slate-200 space-y-4 bg-red-50/30">
                 <label class="block">
                   <span class="text-sm font-medium text-slate-700">{{ $t('admin.rejectionReason') }} *</span>
                   <textarea
@@ -336,6 +336,7 @@ import { ref, onMounted, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminService, type InstructorApplication, type InstructorApplicationDetail } from "@/services/admin.service";
 import { formatDateShort } from "@/utils/format";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 
 useI18n();
 
@@ -348,6 +349,7 @@ let searchTimeout: ReturnType<typeof setTimeout> | null = null;
 
 const selectedId = ref<string | null>(null);
 const showDetail = ref(false);
+useBodyScrollLock(showDetail);
 const selectedDetail = ref<InstructorApplicationDetail | null>(null);
 const detailLoading = ref(false);
 const actionLoading = ref(false);

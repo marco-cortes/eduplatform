@@ -321,12 +321,12 @@
       >
         <div
           v-if="refundDialogOpen"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="refundDialogOpen = false"
         >
           <div class="absolute inset-0 bg-black/50" aria-hidden="true" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-            <div class="flex items-center gap-3 mb-4">
+          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 flex items-center gap-3 px-6 pt-6 pb-2">
               <div class="p-2.5 rounded-full bg-amber-100">
                 <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -334,8 +334,10 @@
               </div>
               <h3 class="font-semibold text-lg text-slate-900">{{ $t('myCourses.refundDialogTitle') }}</h3>
             </div>
-            <p class="text-slate-600 text-sm">{{ $t('myCourses.refundConfirm') }}</p>
-            <div class="flex justify-end gap-3 mt-6">
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-2">
+              <p class="text-slate-600 text-sm">{{ $t('myCourses.refundConfirm') }}</p>
+            </div>
+            <div class="shrink-0 flex justify-end gap-3 px-6 pb-6 pt-2">
               <button
                 type="button"
                 @click="refundDialogOpen = false"
@@ -366,6 +368,7 @@ import { progressService } from "@/services/progress.service";
 import { enrollmentService } from "@/services/enrollment.service";
 import type { CoursePlayerData, LessonWithProgress, QuizInStructure, QuizWithQuestions } from "@/types/progress";
 import { formatDuration } from "@/utils/format";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 import CourseReviewsSection from "@/components/course/CourseReviewsSection.vue";
 import CourseCommentsSection from "@/components/course/CourseCommentsSection.vue";
 import VideoPlayer from "@/components/player/VideoPlayer.vue";
@@ -388,6 +391,7 @@ const quizLoading = ref(false);
 const markingComplete = ref(false);
 const refunding = ref(false);
 const refundDialogOpen = ref(false);
+useBodyScrollLock(refundDialogOpen);
 const videoPlayerRef = ref<InstanceType<typeof VideoPlayer> | null>(null);
 
 const canRequestRefund = computed(() => {
@@ -652,5 +656,5 @@ watch(
   { flush: "post" }
 );
 
-watch(enrollmentId, load, { immediate: true });
+watch(enrollmentId, () => load(), { immediate: true });
 </script>

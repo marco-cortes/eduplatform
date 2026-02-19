@@ -262,22 +262,26 @@
     <Teleport to="body">
       <div
         v-if="showRejectModal"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
         @click.self="showRejectModal = false"
       >
         <div class="absolute inset-0 bg-black/50" />
-        <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-          <h3 class="font-semibold text-lg text-slate-900 mb-4">{{ $t('admin.reject') }} {{ $t('admin.course') || 'curso' }}</h3>
-          <label class="block">
-            <span class="text-sm font-medium text-slate-700">{{ $t('admin.rejectionReason') }} *</span>
-            <textarea
-              v-model="rejectReason"
-              rows="3"
-              class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-              :placeholder="$t('admin.rejectionReasonPlaceholder')"
-            />
-          </label>
-          <div class="flex justify-end gap-3 mt-4">
+        <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="shrink-0 px-6 pt-6">
+            <h3 class="font-semibold text-lg text-slate-900">{{ $t('admin.reject') }} {{ $t('admin.course') || 'curso' }}</h3>
+          </div>
+          <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4">
+            <label class="block">
+              <span class="text-sm font-medium text-slate-700">{{ $t('admin.rejectionReason') }} *</span>
+              <textarea
+                v-model="rejectReason"
+                rows="3"
+                class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                :placeholder="$t('admin.rejectionReasonPlaceholder')"
+              />
+            </label>
+          </div>
+          <div class="shrink-0 flex justify-end gap-3 px-6 pb-6 pt-2">
             <button
               type="button"
               class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50"
@@ -305,6 +309,7 @@ import { ref, computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import { adminService, type CourseApplicationDetail } from "@/services/admin.service";
 import { formatDateShort } from "@/utils/format";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 
 const route = useRoute();
 
@@ -312,6 +317,7 @@ const course = ref<CourseApplicationDetail | null>(null);
 const loading = ref(true);
 const actionLoading = ref(false);
 const showRejectModal = ref(false);
+useBodyScrollLock(showRejectModal);
 const rejectReason = ref("");
 const expandedLessonId = ref<string | null>(null);
 const adminTab = ref<"new" | "approved">("new");

@@ -116,66 +116,70 @@
       >
         <div
           v-if="couponModalOpen"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="couponModalOpen = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
-          <h3 class="text-lg font-semibold text-slate-900 mb-4">{{ editingCoupon ? $t('admin.editCoupon') : $t('admin.addCoupon') }}</h3>
-          <form @submit.prevent="saveCoupon" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponCode') }} *</label>
-              <input
-                v-model="couponForm.code"
-                type="text"
-                required
-                :disabled="!!editingCoupon"
-                placeholder="SAVE20"
-                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-slate-100"
-              />
+          <div class="relative bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="text-lg font-semibold text-slate-900">{{ editingCoupon ? $t('admin.editCoupon') : $t('admin.addCoupon') }}</h3>
             </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponType') }} *</label>
-                <select v-model="couponForm.discountType" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500">
-                  <option value="percentage">{{ $t('admin.couponPercentage') }}</option>
-                  <option value="fixed">{{ $t('admin.couponFixed') }}</option>
-                </select>
+            <form @submit.prevent="saveCoupon" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponCode') }} *</label>
+                  <input
+                    v-model="couponForm.code"
+                    type="text"
+                    required
+                    :disabled="!!editingCoupon"
+                    placeholder="SAVE20"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-slate-100"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponType') }} *</label>
+                    <select v-model="couponForm.discountType" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500">
+                      <option value="percentage">{{ $t('admin.couponPercentage') }}</option>
+                      <option value="fixed">{{ $t('admin.couponFixed') }}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponValue') }} *</label>
+                    <input v-model.number="couponForm.discountValue" type="number" step="0.01" min="0" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponMinPurchase') }}</label>
+                    <input v-model.number="couponForm.minPurchase" type="number" min="0" step="0.01" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponMaxUses') }}</label>
+                    <input v-model.number="couponForm.maxUses" type="number" min="0" placeholder="∞" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponValidFrom') }}</label>
+                    <input v-model="couponForm.validFrom" type="datetime-local" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponValidUntil') }}</label>
+                    <input v-model="couponForm.validUntil" type="datetime-local" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+                  </div>
+                </div>
+                <div v-if="editingCoupon" class="flex items-center gap-2">
+                  <input v-model="couponForm.active" type="checkbox" id="coupon-active" class="rounded" />
+                  <label for="coupon-active" class="text-sm font-medium text-slate-700">Active</label>
+                </div>
               </div>
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponValue') }} *</label>
-                <input v-model.number="couponForm.discountValue" type="number" step="0.01" min="0" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
+              <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
+                <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="couponModalOpen = false">{{ $t('common.cancel') }}</button>
+                <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
               </div>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponMinPurchase') }}</label>
-                <input v-model.number="couponForm.minPurchase" type="number" min="0" step="0.01" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponMaxUses') }}</label>
-                <input v-model.number="couponForm.maxUses" type="number" min="0" placeholder="∞" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponValidFrom') }}</label>
-                <input v-model="couponForm.validFrom" type="datetime-local" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.couponValidUntil') }}</label>
-                <input v-model="couponForm.validUntil" type="datetime-local" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500" />
-              </div>
-            </div>
-            <div v-if="editingCoupon" class="flex items-center gap-2">
-              <input v-model="couponForm.active" type="checkbox" id="coupon-active" class="rounded" />
-              <label for="coupon-active" class="text-sm font-medium text-slate-700">Active</label>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="couponModalOpen = false">{{ $t('common.cancel') }}</button>
-              <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
-            </div>
-          </form>
+            </form>
           </div>
         </div>
       </Transition>
@@ -198,6 +202,7 @@ import { ref, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminApi, type Coupon } from "@/services/admin.service";
 import { formatDateShort } from "@/utils/format";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 
 const { t: $t } = useI18n();
@@ -210,6 +215,7 @@ const error = ref("");
 const saving = ref(false);
 
 const couponModalOpen = ref(false);
+useBodyScrollLock(couponModalOpen);
 const editingCoupon = ref<Coupon | null>(null);
 const couponForm = ref({
   code: "",

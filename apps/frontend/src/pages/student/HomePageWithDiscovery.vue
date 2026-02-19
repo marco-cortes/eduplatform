@@ -2,7 +2,7 @@
   <div class="min-h-screen flex flex-col">
     <main class="flex-1">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div class="text-center mb-8 sm:mb-12">
+        <div class="text-center mb-8 sm:mb-4">
           <h1 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
             {{ $t('home.title') }}
           </h1>
@@ -178,17 +178,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import { useAuthStore } from "@/stores/auth";
-import SearchBar from "@/components/discovery/SearchBar.vue";
 import CourseCard from "@/components/discovery/CourseCard.vue";
-import UserMenuDropdown from "@/components/UserMenuDropdown.vue";
-import LanguageSwitcher from "@/components/LanguageSwitcher.vue";
 import { discoveryService } from "@/services/discovery.service";
 import type { DiscoverCourseCard, PublicBanner } from "@/types/discovery";
 
 const router = useRouter();
-const authStore = useAuthStore();
-const searchQuery = ref("");
 const recommended = ref<DiscoverCourseCard[]>([]);
 const trending = ref<DiscoverCourseCard[]>([]);
 const banners = ref<PublicBanner[]>([]);

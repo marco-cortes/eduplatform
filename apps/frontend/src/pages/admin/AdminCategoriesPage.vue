@@ -151,43 +151,47 @@
       >
         <div
           v-if="categoryModalOpen"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="categoryModalOpen = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-          <h3 class="text-lg font-semibold text-slate-900 mb-4">
-            {{ editingCategory ? $t('admin.editCategory') : $t('admin.addCategory') }}
-          </h3>
-          <form @submit.prevent="saveCategory" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesName') }}</label>
-              <input
-                v-model="categoryForm.name"
-                type="text"
-                required
-                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-              />
+          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="text-lg font-semibold text-slate-900">
+                {{ editingCategory ? $t('admin.editCategory') : $t('admin.addCategory') }}
+              </h3>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesSlug') }} (a-z, 0-9, -)</label>
-              <input
-                v-model="categoryForm.slug"
-                type="text"
-                required
-                pattern="[a-z0-9-]+"
-                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-              />
-            </div>
-            <div class="flex justify-end gap-2">
-              <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="categoryModalOpen = false">
-                {{ $t('common.cancel') }}
-              </button>
-              <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">
-                {{ saving ? $t('common.loading') : $t('common.save') }}
-              </button>
-            </div>
-          </form>
+            <form @submit.prevent="saveCategory" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesName') }}</label>
+                  <input
+                    v-model="categoryForm.name"
+                    type="text"
+                    required
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesSlug') }} (a-z, 0-9, -)</label>
+                  <input
+                    v-model="categoryForm.slug"
+                    type="text"
+                    required
+                    pattern="[a-z0-9-]+"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
+              </div>
+              <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
+                <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="categoryModalOpen = false">
+                  {{ $t('common.cancel') }}
+                </button>
+                <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">
+                  {{ saving ? $t('common.loading') : $t('common.save') }}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </Transition>
@@ -205,50 +209,54 @@
       >
         <div
           v-if="subcategoryModalOpen"
-          class="fixed inset-0 z-50 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
           @click.self="subcategoryModalOpen = false"
         >
           <div class="absolute inset-0 bg-black/50" />
-          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-          <h3 class="text-lg font-semibold text-slate-900 mb-4">
-            {{ editingSubcategory ? $t('admin.editSubcategory') : $t('admin.addSubcategory') }}
-          </h3>
-          <form @submit.prevent="saveSubcategory" class="space-y-4">
-            <div v-if="!editingSubcategory">
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.category') }}</label>
-              <select v-model="subcategoryForm.categoryId" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500">
-                <option value="">{{ $t('course.selectCategory') }}</option>
-                <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
-              </select>
+          <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 px-6 pt-6">
+              <h3 class="text-lg font-semibold text-slate-900">
+                {{ editingSubcategory ? $t('admin.editSubcategory') : $t('admin.addSubcategory') }}
+              </h3>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesName') }}</label>
-              <input
-                v-model="subcategoryForm.name"
-                type="text"
-                required
-                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-              />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesSlug') }}</label>
-              <input
-                v-model="subcategoryForm.slug"
-                type="text"
-                required
-                pattern="[a-z0-9-]+"
-                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
-              />
-            </div>
-            <div class="flex justify-end gap-2">
-              <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="subcategoryModalOpen = false">
-                {{ $t('common.cancel') }}
-              </button>
-              <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">
-                {{ saving ? $t('common.loading') : $t('common.save') }}
-              </button>
-            </div>
-          </form>
+            <form @submit.prevent="saveSubcategory" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 space-y-4">
+                <div v-if="!editingSubcategory">
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('course.category') }}</label>
+                  <select v-model="subcategoryForm.categoryId" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500">
+                    <option value="">{{ $t('course.selectCategory') }}</option>
+                    <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesName') }}</label>
+                  <input
+                    v-model="subcategoryForm.name"
+                    type="text"
+                    required
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">{{ $t('admin.categoriesSlug') }}</label>
+                  <input
+                    v-model="subcategoryForm.slug"
+                    type="text"
+                    required
+                    pattern="[a-z0-9-]+"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
+              </div>
+              <div class="shrink-0 flex justify-end gap-2 px-6 pb-6 pt-2">
+                <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50" @click="subcategoryModalOpen = false">
+                  {{ $t('common.cancel') }}
+                </button>
+                <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" :disabled="saving">
+                  {{ saving ? $t('common.loading') : $t('common.save') }}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </Transition>
@@ -276,9 +284,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminApi, type Category, type Subcategory } from "@/services/admin.service";
+import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 
 const { t: $t } = useI18n();
@@ -291,6 +300,7 @@ const saving = ref(false);
 
 const categoryModalOpen = ref(false);
 const subcategoryModalOpen = ref(false);
+useBodyScrollLock(computed(() => categoryModalOpen.value || subcategoryModalOpen.value));
 const editingCategory = ref<Category | null>(null);
 const editingSubcategory = ref<Subcategory | null>(null);
 const parentCategoryForSub = ref<Category | null>(null);

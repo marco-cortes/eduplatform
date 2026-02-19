@@ -11,19 +11,30 @@
     <AppSidebar :open="sidebarOpen" @update:open="sidebarOpen = $event" />
 
     <div class="flex flex-1 flex-col lg:pl-64">
-      <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
+      <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-3 sm:gap-6 h-14 sm:h-16">
-          <router-link
-            to="/"
-            class="font-display font-bold text-lg sm:text-xl text-primary-600 hover:text-primary-700 shrink-0"
-          >
-            EduPlatform
-          </router-link>
-          <div class="flex-1 min-w-0 max-w-xl hidden sm:block">
-            <SearchBar v-model="searchQuery" />
-          </div>
-          <nav class="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
+        <div class="flex flex-col gap-3 py-3 sm:py-0 sm:flex-row sm:items-center sm:gap-6 sm:h-14 sm:h-16">
+          <div class="flex items-center gap-3 sm:gap-6 h-14 shrink-0">
+            <button
+              type="button"
+              class="lg:hidden p-2.5 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 shrink-0 transition-colors"
+              aria-label="Abrir menú"
+              @click="sidebarOpen = true"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <router-link
+              to="/"
+              class="font-display font-bold text-lg sm:text-xl text-primary-600 hover:text-primary-700 shrink-0"
+            >
+              EduPlatform
+            </router-link>
+            <div class="flex-1 min-w-0 max-w-xl hidden sm:block">
+              <SearchBar v-model="searchQuery" />
+            </div>
+            <nav class="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
             <router-link
               to="/courses"
               class="flex items-center gap-1.5 text-slate-600 hover:text-primary-600 font-medium text-sm"
@@ -48,6 +59,10 @@
               </router-link>
             </template>
           </nav>
+          </div>
+          <div class="sm:hidden w-full min-w-0">
+            <SearchBar v-model="searchQuery" variant="header" />
+          </div>
         </div>
       </div>
     </header>
@@ -66,7 +81,6 @@ import { useAuthStore } from "@/stores/auth";
 import AppSidebar from "@/components/layout/AppSidebar.vue";
 import SearchBar from "@/components/discovery/SearchBar.vue";
 import UserMenuDropdown from "@/components/UserMenuDropdown.vue";
-import NotificationBell from "@/components/notifications/NotificationBell.vue";
 import LanguageSwitcher from "@/components/LanguageSwitcher.vue";
 
 const authStore = useAuthStore();
