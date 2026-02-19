@@ -14,7 +14,7 @@
       <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-3 py-3 sm:py-0 sm:flex-row sm:items-center sm:gap-6 sm:h-14 sm:h-16">
-          <div class="flex items-center gap-3 sm:gap-6 h-14 shrink-0">
+          <div class="flex items-center gap-3 sm:gap-6 h-14 shrink-0 w-full">
             <button
               type="button"
               class="lg:hidden p-2.5 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 shrink-0 transition-colors"
