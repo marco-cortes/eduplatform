@@ -1,0 +1,32 @@
+{
+  "name": "@eduplatform/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode development",
+    "build": "vue-tsc -b && vite build --mode production",
+    "preview": "vite preview --mode production"
+  },
+  "dependencies": {
+    "@vueuse/core": "^11.2.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.1.0",
+    "pinia": "^2.2.6",
+    "plyr": "^3.8.4",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.12",
+    "vue-i18n": "^11.2.8",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vue-tsc": "^2.1.10"
+  }
+}
