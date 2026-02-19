@@ -77,7 +77,7 @@
             >
               <p class="font-medium text-slate-900 text-sm line-clamp-1">{{ n.title }}</p>
               <p v-if="n.body" class="text-slate-600 text-xs mt-0.5 line-clamp-2">{{ n.body }}</p>
-              <span class="text-slate-400 text-xs mt-1 block">{{ formatDate(n.createdAt) }}</span>
+              <span class="text-slate-400 text-xs mt-1 block">{{ formatDateTime(n.createdAt) }}</span>
             </router-link>
           </li>
         </ul>
@@ -100,6 +100,7 @@
 import { ref, onMounted, onUnmounted, watch } from "vue";
 import { useNotificationStore } from "@/stores/notification";
 import type { Notification } from "@/types/notification";
+import { formatDateTime } from "@/utils/format";
 
 const notificationStore = useNotificationStore();
 const open = ref(false);
@@ -117,13 +118,6 @@ function handleClick(n: Notification) {
     notificationStore.markAsRead(n.id);
   }
   open.value = false;
-}
-
-function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "short",
-    timeStyle: "short",
-  }).format(new Date(iso));
 }
 
 function handleClickOutside(e: MouseEvent) {

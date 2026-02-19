@@ -2,7 +2,8 @@
   <div class="relative w-full" ref="containerRef">
     <form
       role="search"
-      class="flex rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-primary-500"
+      class="flex overflow-hidden focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-inset focus-within:ring-offset-0 rounded-xl"
+      :class="variant === 'header' ? 'bg-transparent border-0 shadow-none' : 'rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-primary-500'"
       @submit.prevent="onSubmit"
     >
       <label for="course-search" class="sr-only">{{ $t('discovery.searchPlaceholder') }}</label>
@@ -13,7 +14,8 @@
         type="search"
         :placeholder="$t('discovery.searchPlaceholder')"
         autocomplete="off"
-        class="flex-1 px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none min-w-0"
+        class="flex-1 text-slate-900 placeholder-slate-400 focus:outline-none min-w-0 bg-transparent"
+        :class="variant === 'header' ? 'px-3 py-2 text-sm' : 'px-4 py-3'"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
@@ -23,7 +25,8 @@
       />
       <button
         type="submit"
-        class="px-4 py-3 bg-primary-600 text-white font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+        class="shrink-0 bg-primary-600 text-white font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg"
+        :class="variant === 'header' ? 'p-2' : 'px-4 py-3'"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -65,8 +68,9 @@ const props = withDefaults(
   defineProps<{
     modelValue?: string;
     autoFocus?: boolean;
+    variant?: "default" | "header";
   }>(),
-  { modelValue: "", autoFocus: false }
+  { modelValue: "", autoFocus: false, variant: "default" }
 );
 
 const emit = defineEmits<{

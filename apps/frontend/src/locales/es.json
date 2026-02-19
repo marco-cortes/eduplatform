@@ -23,7 +23,15 @@
     "goToAccount": "Ir a mi cuenta",
     "teachCourses": "Enseñar",
     "enrolledCourses": "Aprendiendo",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "sidebar": {
+      "discover": "Descubrir",
+      "home": "Inicio",
+      "account": "Mi cuenta",
+      "instructor": "Instructor",
+      "admin": "Administración",
+      "menu": "Menú"
+    }
   },
   "home": {
     "title": "Bienvenido a EduPlatform",

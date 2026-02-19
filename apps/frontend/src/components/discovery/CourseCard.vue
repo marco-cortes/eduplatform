@@ -81,28 +81,9 @@
 
 <script setup lang="ts">
 import type { DiscoverCourseCard } from "@/types/discovery";
+import { formatDuration, formatPrice, capitalize } from "@/utils/format";
 
 defineProps<{
   course: DiscoverCourseCard;
 }>();
-
-function formatDuration(seconds: number): string {
-  if (seconds < 60) return `${seconds}m`;
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  return h > 0 ? `${h}h ${m}m` : `${m}m`;
-}
-
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
-}
-
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
 </script>

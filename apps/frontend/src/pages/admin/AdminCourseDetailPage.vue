@@ -84,16 +84,16 @@
               <p class="text-slate-600">{{ course.instructorName || course.instructorEmail || '—' }}</p>
               <p class="text-sm text-slate-500 mt-1">
                 <template v-if="showVersionTabs && adminTab === 'new'">
-                  {{ $t('admin.submittedAt') || 'Enviado' }}: {{ formatDate(course.submittedAt) }}
+                  {{ $t('admin.submittedAt') || 'Enviado' }}: {{ formatDateShort(course.submittedAt) }}
                 </template>
                 <template v-else-if="showVersionTabs && adminTab === 'approved' && course.lastApprovedVersion?.approvedAt">
-                  {{ $t('course.approvedAt') || 'Aprobada' }}: {{ formatDate(course.lastApprovedVersion.approvedAt) }}
+                  {{ $t('course.approvedAt') || 'Aprobada' }}: {{ formatDateShort(course.lastApprovedVersion.approvedAt) }}
                 </template>
                 <template v-else-if="course.submittedAt">
-                  {{ $t('admin.submittedAt') || 'Enviado' }}: {{ formatDate(course.submittedAt) }}
+                  {{ $t('admin.submittedAt') || 'Enviado' }}: {{ formatDateShort(course.submittedAt) }}
                 </template>
                 <template v-else-if="course.lastApprovedVersion?.approvedAt">
-                  {{ $t('course.approvedAt') || 'Aprobada' }}: {{ formatDate(course.lastApprovedVersion.approvedAt) }}
+                  {{ $t('course.approvedAt') || 'Aprobada' }}: {{ formatDateShort(course.lastApprovedVersion.approvedAt) }}
                 </template>
               </p>
               <div v-if="displayedCourse?.price !== undefined" class="mt-2 text-slate-700">
@@ -304,6 +304,7 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import { adminService, type CourseApplicationDetail } from "@/services/admin.service";
+import { formatDateShort } from "@/utils/format";
 
 const route = useRoute();
 
@@ -375,10 +376,6 @@ function statusBadgeClass(status: string) {
     case "rejected": return "bg-red-100 text-red-800";
     default: return "bg-slate-100 text-slate-800";
   }
-}
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, { dateStyle: "short" });
 }
 
 function parseQuizOptions(optionsJson: string): string[] {

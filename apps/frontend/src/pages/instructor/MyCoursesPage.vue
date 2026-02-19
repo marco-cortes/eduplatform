@@ -167,7 +167,7 @@
               </p>
             </div>
             <p class="text-xs text-slate-400 mt-1.5">
-              {{ formatDate(course.updatedAt) }}
+              {{ formatDate(course.updatedAt, { dateStyle: 'medium' }) }}
             </p>
             <div class="mt-3 flex items-center gap-2 text-primary-600 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
               <span>{{ $t('common.edit') }}</span>
@@ -186,6 +186,7 @@
 import { ref, computed, onMounted } from "vue";
 import { courseService, type Course } from "@/services/course.service";
 import { instructorAnalyticsService, type CourseStats } from "@/services/instructorAnalytics.service";
+import { formatDate } from "@/utils/format";
 
 const courses = ref<Course[]>([]);
 const courseStatsMap = ref<Record<string, CourseStats>>({});
@@ -267,10 +268,6 @@ function statusBadgeClass(status: string) {
     unpublished: "bg-slate-100 text-slate-600",
   };
   return map[status] ?? "bg-slate-100 text-slate-700";
-}
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, { dateStyle: "medium" });
 }
 
 onMounted(async () => {

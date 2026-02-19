@@ -15,25 +15,32 @@
       </button>
     </div>
 
-    <div v-if="notificationStore.error" class="mb-6 rounded-lg bg-red-50 border border-red-200 p-4 text-red-700 text-sm">
-      {{ notificationStore.error }}
-      <button @click="notificationStore.clearError()" class="ml-2 underline">{{ $t('common.hide') }}</button>
-    </div>
+    <AppErrorMessage
+      v-if="notificationStore.error"
+      :message="notificationStore.error"
+      class="mb-6 text-sm"
+    >
+      <template #action>
+        <button @click="notificationStore.clearError()" class="underline shrink-0">{{ $t('common.hide') }}</button>
+      </template>
+    </AppErrorMessage>
 
     <div v-if="notificationStore.loading && notificationStore.notifications.length === 0" class="py-16 text-center text-slate-500">
       {{ $t('common.loading') }}
     </div>
 
-    <div
-      v-else-if="notificationStore.notifications.length === 0"
-      class="rounded-xl border border-slate-200 bg-white p-12 text-center"
-    >
-      <svg class="mx-auto h-14 w-14 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-      </svg>
-      <p class="mt-4 font-medium text-slate-900">{{ $t('notifications.empty') }}</p>
-      <p class="mt-1 text-slate-600 text-sm">{{ $t('notifications.emptyHint') }}</p>
-    </div>
+    <AppCard v-else-if="notificationStore.notifications.length === 0" padding="lg" class="text-center">
+      <AppEmptyState
+        :title="$t('notifications.empty')"
+        :description="$t('notifications.emptyHint')"
+      >
+        <template #icon>
+          <svg class="mx-auto h-14 w-14 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+        </template>
+      </AppEmptyState>
+    </AppCard>
 
     <ul v-else class="space-y-0 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white overflow-hidden">
       <li
@@ -55,7 +62,7 @@
             <div class="flex-1 min-w-0">
               <p class="font-medium text-slate-900">{{ n.title }}</p>
               <p v-if="n.body" class="text-slate-600 text-sm mt-1">{{ n.body }}</p>
-              <span class="text-slate-400 text-xs mt-2 block">{{ formatDate(n.createdAt, userTimezone) }}</span>
+              <span class="text-slate-400 text-xs mt-2 block">{{ formatDateTime(n.createdAt, userTimezone) }}</span>
             </div>
             <span v-if="!n.readAt" class="shrink-0 w-2 h-2 rounded-full bg-primary-500 mt-2" />
           </div>
@@ -92,6 +99,10 @@
 import { ref, onMounted } from "vue";
 import { useNotificationStore } from "@/stores/notification";
 import { authService } from "@/services/auth.service";
+import { formatDateTime } from "@/utils/format";
+import AppErrorMessage from "@/components/ui/AppErrorMessage.vue";
+import AppCard from "@/components/ui/AppCard.vue";
+import AppEmptyState from "@/components/ui/AppEmptyState.vue";
 import type { Notification, NotificationType } from "@/types/notification";
 
 const notificationStore = useNotificationStore();
@@ -158,14 +169,6 @@ async function markAllRead() {
 
 function goToPage(page: number) {
   notificationStore.fetchNotifications(page, false);
-}
-
-function formatDate(iso: string, timezone?: string): string {
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-    ...(timezone && { timeZone: timezone }),
-  }).format(new Date(iso));
 }
 
 onMounted(async () => {

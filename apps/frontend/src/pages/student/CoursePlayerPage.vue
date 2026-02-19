@@ -365,6 +365,7 @@ import { useRoute, useRouter } from "vue-router";
 import { progressService } from "@/services/progress.service";
 import { enrollmentService } from "@/services/enrollment.service";
 import type { CoursePlayerData, LessonWithProgress, QuizInStructure, QuizWithQuestions } from "@/types/progress";
+import { formatDuration } from "@/utils/format";
 import CourseReviewsSection from "@/components/course/CourseReviewsSection.vue";
 import CourseCommentsSection from "@/components/course/CourseCommentsSection.vue";
 import VideoPlayer from "@/components/player/VideoPlayer.vue";
@@ -582,13 +583,6 @@ function goToNext() {
   if (!next) return;
   if (next.type === "lesson") selectLesson(next.lesson);
   else selectQuiz(next.quiz);
-}
-
-function formatDuration(seconds: number): string {
-  if (seconds < 60) return `${seconds}m`;
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  return h > 0 ? `${h}h ${m}m` : `${m}m`;
 }
 
 function onTimeUpdate(currentTime: number) {

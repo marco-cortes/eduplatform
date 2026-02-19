@@ -384,7 +384,7 @@
         >
           <div>
             <p class="font-medium text-slate-900">{{ session.userAgent || $t('account.unknownDevice') }}</p>
-            <p class="text-sm text-slate-500">{{ session.ipAddress || $t('account.unknownIP') }} · {{ formatDate(session.createdAt) }}</p>
+            <p class="text-sm text-slate-500">{{ session.ipAddress || $t('account.unknownIP') }} · {{ formatDateTime(session.createdAt) }}</p>
           </div>
           <button
             v-if="!isCurrentSession(session)"
@@ -412,6 +412,7 @@
 import { ref, reactive, onMounted } from "vue";
 import { authService, type Session, type AccountInfo, type Profile } from "@/services/auth.service";
 import { mediaService } from "@/services/media.service";
+import { formatDateTime } from "@/utils/format";
 
 const accountInfo = ref<AccountInfo | null>(null);
 const accountInfoLoading = ref(true);
@@ -477,10 +478,6 @@ const showAvatarDialog = ref(false);
 const isDragging = ref(false);
 const avatarUploadError = ref("");
 const avatarUploading = ref(false);
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleString();
-}
 
 async function handleChangePassword() {
   if (!accountInfo.value?.hasPassword && changePassword.new !== changePassword.confirm) {

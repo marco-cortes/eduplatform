@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-8">
     <div v-if="loading" class="animate-pulse h-[200px] max-w-[640px] bg-slate-200 rounded-2xl mx-auto" style="aspect-ratio: 279.4/215.9;" />
-    <div v-else-if="error" class="rounded-xl bg-red-50 border border-red-200 p-6 text-red-700 max-w-xl mx-auto">{{ error }}</div>
+    <AppErrorMessage v-else-if="error" :message="error" class="max-w-xl mx-auto" />
     <template v-else-if="cert">
       <div class="flex flex-col items-center gap-6">
         <!-- Certificate - horizontal, platform blue theme -->
@@ -40,7 +40,7 @@
                 {{ cert.userName ?? $t('certificate.recipient') }}
               </p>
               <p class="text-slate-600 text-xs mt-[80px]">{{ $t('certificate.courseCompleted') }}</p>
-              <p class="text-primary-700 text-xs font-medium mt-0.5">{{ $t('certificate.completedOn') }} {{ formatDate(cert.issuedAt) }}</p>
+              <p class="text-primary-700 text-xs font-medium mt-0.5">{{ $t('certificate.completedOn') }} {{ formatDate(cert.issuedAt, { dateStyle: 'long' }) }}</p>
             </div>
           </div>
 
@@ -53,23 +53,22 @@
 
         <!-- Actions -->
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <button
-            type="button"
+          <AppButton
+            :loading="downloadingPdf"
+            size="lg"
+            class="rounded-xl"
             @click="downloadPdf"
-            :disabled="downloadingPdf"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 text-white font-medium rounded-xl hover:bg-primary-700 disabled:opacity-60 shadow-lg shadow-primary-900/20"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
+            <template #icon>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </template>
             {{ downloadingPdf ? $t('common.loading') : $t('certificate.downloadPdf') }}
-          </button>
-          <router-link
-            :to="{ name: 'purchased-course', params: { enrollmentId: route.params.enrollmentId } }"
-            class="inline-flex items-center gap-2 px-5 py-2.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl font-medium transition-colors"
-          >
+          </AppButton>
+          <AppBackLink :to="{ name: 'purchased-course', params: { enrollmentId: route.params.enrollmentId } }">
             {{ $t('myCourses.backToMyCourses') }}
-          </router-link>
+          </AppBackLink>
         </div>
       </div>
     </template>
@@ -80,6 +79,10 @@
 import { ref, computed, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { certificateService, type CertificateData } from "@/services/certificate.service";
+import { formatDate } from "@/utils/format";
+import AppButton from "@/components/ui/AppButton.vue";
+import AppBackLink from "@/components/ui/AppBackLink.vue";
+import AppErrorMessage from "@/components/ui/AppErrorMessage.vue";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 
@@ -95,14 +98,6 @@ const validateUrl = computed(() => {
   if (typeof window === "undefined") return "";
   return `${window.location.origin}/certificates/validate`;
 });
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
 
 async function downloadPdf() {
   const el = certificateRef.value;

@@ -1,48 +1,24 @@
 <template>
   <div class="min-h-screen flex flex-col">
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-3 sm:gap-6 h-14 sm:h-16">
-          <router-link
-            to="/"
-            class="font-display font-bold text-lg sm:text-xl text-primary-600 hover:text-primary-700 shrink-0"
-          >
-            EduPlatform
-          </router-link>
-          <div class="flex-1 min-w-0 max-w-xl hidden sm:block">
-            <SearchBar v-model="searchQuery" />
-          </div>
-          <nav class="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
-            <router-link
-              to="/courses"
-              class="flex items-center gap-1.5 text-slate-600 hover:text-primary-600 font-medium text-sm"
-              :title="$t('discovery.browseCourses')"
-            >
-              <svg class="w-5 h-5 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <span class="hidden sm:inline">{{ $t('discovery.browseCourses') }}</span>
-            </router-link>
-            <LanguageSwitcher />
-            <UserMenuDropdown v-if="authStore.isAuthenticated" />
-            <template v-else>
-              <router-link to="/auth/login" class="hidden sm:inline text-slate-600 hover:text-primary-600 font-medium text-sm">
-                {{ $t('nav.logIn') }}
-              </router-link>
-              <router-link
-                to="/auth/register"
-                class="bg-primary-600 text-white px-3 sm:px-4 py-2 rounded-lg font-medium hover:bg-primary-700 text-sm"
-              >
-                {{ $t('nav.signUp') }}
-              </router-link>
-            </template>
-          </nav>
-        </div>
-      </div>
-    </header>
     <main class="flex-1">
-      <!-- Banners carousel -->
-      <section v-if="banners.length > 0" class="w-full bg-slate-100 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="text-center mb-8 sm:mb-12">
+          <h1 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
+            {{ $t('home.title') }}
+          </h1>
+          <p class="text-slate-600 mb-6 sm:mb-8 max-w-lg mx-auto text-sm sm:text-base px-2 sm:px-0">
+            {{ $t('home.subtitle') }}
+          </p>
+          <router-link
+            to="/courses"
+            class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700"
+          >
+            {{ $t('discovery.browseCourses') }}
+          </router-link>
+        </div>
+
+        <!-- Banners carousel -->
+      <section v-if="banners.length > 0" class="w-full bg-slate-100 overflow-hidden mb-[100px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="relative rounded-xl overflow-hidden my-6 sm:my-8">
             <div
@@ -170,22 +146,6 @@
           </div>
         </div>
       </section>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div class="text-center mb-8 sm:mb-12">
-          <h1 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
-            {{ $t('home.title') }}
-          </h1>
-          <p class="text-slate-600 mb-6 sm:mb-8 max-w-lg mx-auto text-sm sm:text-base px-2 sm:px-0">
-            {{ $t('home.subtitle') }}
-          </p>
-          <router-link
-            to="/courses"
-            class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700"
-          >
-            {{ $t('discovery.browseCourses') }}
-          </router-link>
-        </div>
 
         <section v-if="recommended.length > 0" class="mb-12">
           <h2 class="font-display text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">

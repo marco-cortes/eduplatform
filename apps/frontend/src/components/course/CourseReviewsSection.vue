@@ -84,6 +84,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, watch } from "vue";
 import { reviewService, type Review } from "@/services/review.service";
+import { formatRating } from "@/utils/format";
 
 const props = defineProps<{
   courseId: string;
@@ -96,10 +97,6 @@ const myReview = ref<Review | null>(null);
 const loading = ref(true);
 const submitting = ref(false);
 const reviewForm = reactive({ rating: 0, text: "" });
-
-function formatRating(n: number): string {
-  return Number.isInteger(n) ? String(n) : n.toFixed(1);
-}
 
 async function load() {
   loading.value = true;

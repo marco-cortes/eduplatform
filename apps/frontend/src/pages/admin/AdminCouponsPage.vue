@@ -65,8 +65,8 @@
                   <span v-else>{{ c.currency?.toUpperCase() }} {{ c.discountValue }}</span>
                 </td>
                 <td class="px-6 py-4">{{ c.usesCount }} / {{ c.maxUses ?? '∞' }}</td>
-                <td class="px-6 py-4 text-sm text-slate-600">{{ c.validFrom ? formatDate(c.validFrom) : '—' }}</td>
-                <td class="px-6 py-4 text-sm text-slate-600">{{ c.validUntil ? formatDate(c.validUntil) : '—' }}</td>
+                <td class="px-6 py-4 text-sm text-slate-600">{{ c.validFrom ? formatDateShort(c.validFrom) : '—' }}</td>
+                <td class="px-6 py-4 text-sm text-slate-600">{{ c.validUntil ? formatDateShort(c.validUntil) : '—' }}</td>
                 <td class="px-6 py-4">
                   <span :class="c.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'" class="px-2 py-1 rounded text-xs font-medium">
                     {{ c.active ? 'Yes' : 'No' }}
@@ -197,6 +197,7 @@
 import { ref, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminApi, type Coupon } from "@/services/admin.service";
+import { formatDateShort } from "@/utils/format";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 
 const { t: $t } = useI18n();
@@ -223,10 +224,6 @@ const couponForm = ref({
 
 const confirmDeleteOpen = ref(false);
 const couponToDelete = ref<Coupon | null>(null);
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, { dateStyle: "short" });
-}
 
 function toDatetimeLocal(iso: string) {
   const d = new Date(iso);

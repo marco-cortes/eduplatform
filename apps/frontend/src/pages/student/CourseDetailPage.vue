@@ -6,9 +6,7 @@
       <div class="h-96 bg-slate-200 rounded" />
     </div>
 
-    <div v-else-if="error" class="rounded-lg bg-red-50 border border-red-200 p-4 text-red-700">
-      {{ error }}
-    </div>
+    <AppErrorMessage v-else-if="error" :message="error" />
 
     <div v-else-if="course" class="grid lg:grid-cols-[1fr_minmax(340px,400px)] gap-12">
       <div class="min-w-0 space-y-8">
@@ -280,6 +278,8 @@ import { discoveryService } from "@/services/discovery.service";
 import { enrollmentService } from "@/services/enrollment.service";
 import { useAuthStore } from "@/stores/auth";
 import type { CourseDetailForStudent } from "@/types/discovery";
+import { formatDuration, formatPrice, capitalize } from "@/utils/format";
+import AppErrorMessage from "@/components/ui/AppErrorMessage.vue";
 import CourseReviewsSection from "@/components/course/CourseReviewsSection.vue";
 import CourseCommentsSection from "@/components/course/CourseCommentsSection.vue";
 
@@ -403,23 +403,4 @@ async function handleBuy() {
   }
 }
 
-function formatDuration(seconds: number): string {
-  if (seconds < 60) return `${seconds}m`;
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  return h > 0 ? `${h}h ${m}m` : `${m}m`;
-}
-
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
-}
-
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
 </script>

@@ -45,7 +45,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="font-medium text-slate-900">{{ c.displayName ?? $t('comments.anonymous') }}</span>
-                <span class="text-slate-500 text-sm ml-2">{{ formatDate(c.createdAt) }}</span>
+                <span class="text-slate-500 text-sm ml-2">{{ formatDateTime(c.createdAt) }}</span>
               </div>
               <div class="flex items-center gap-1">
                 <button
@@ -118,7 +118,7 @@
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <span class="font-medium text-slate-900 text-sm">{{ r.displayName ?? $t('comments.anonymous') }}</span>
-                        <span class="text-slate-500 text-xs ml-2">{{ formatDate(r.createdAt) }}</span>
+                        <span class="text-slate-500 text-xs ml-2">{{ formatDateTime(r.createdAt) }}</span>
                       </div>
                       <button
                         v-if="authStore.user?.id === r.userId"
@@ -146,6 +146,7 @@
 import { ref, onMounted, watch } from "vue";
 import { commentService, type Comment } from "@/services/comment.service";
 import { useAuthStore } from "@/stores/auth";
+import { formatDateTime } from "@/utils/format";
 
 const props = defineProps<{
   courseId: string;
@@ -228,13 +229,6 @@ async function deleteComment(id: string) {
   } finally {
     deletingId.value = null;
   }
-}
-
-function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(iso));
 }
 
 watch(() => props.courseId, load);

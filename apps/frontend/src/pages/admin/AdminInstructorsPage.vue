@@ -131,7 +131,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              {{ formatDate(app.appliedAt) }}
+              {{ formatDateShort(app.appliedAt) }}
             </span>
           </div>
         </button>
@@ -335,6 +335,7 @@
 import { ref, onMounted, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminService, type InstructorApplication, type InstructorApplicationDetail } from "@/services/admin.service";
+import { formatDateShort } from "@/utils/format";
 
 useI18n();
 
@@ -360,10 +361,6 @@ function statusBadgeClass(status: string) {
     case "rejected": return "bg-red-100 text-red-800";
     default: return "bg-slate-100 text-slate-800";
   }
-}
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, { dateStyle: "short" });
 }
 
 async function fetchApplications() {

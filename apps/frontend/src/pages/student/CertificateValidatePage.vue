@@ -22,7 +22,7 @@
           <p class="text-emerald-800 font-semibold">{{ $t('certificate.valid') }}</p>
           <p class="text-emerald-700 mt-2">{{ result.userName ?? $t('certificate.recipient') }}</p>
           <p class="text-emerald-600 text-sm">{{ result.courseTitle }}</p>
-          <p class="text-emerald-600 text-sm mt-1">{{ $t('certificate.completedOn') }} {{ formatDate(result.issuedAt!) }}</p>
+          <p class="text-emerald-600 text-sm mt-1">{{ $t('certificate.completedOn') }} {{ formatDate(result.issuedAt!, { dateStyle: 'long' }) }}</p>
         </div>
         <p v-else class="text-red-700">{{ $t('certificate.invalid') }}</p>
       </div>
@@ -33,6 +33,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { certificateService } from "@/services/certificate.service";
+import { formatDate } from "@/utils/format";
 
 const certNumber = ref("");
 const validating = ref(false);
@@ -58,11 +59,4 @@ async function validate() {
   }
 }
 
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
 </script>

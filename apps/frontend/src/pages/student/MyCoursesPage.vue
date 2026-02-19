@@ -133,7 +133,7 @@
                 </span>
               </div>
               <span class="text-xs text-slate-400 shrink-0">
-                {{ formatDate(enrollment.enrolledAt) }}
+                {{ formatDate(enrollment.enrolledAt, { dateStyle: 'medium' }) }}
               </span>
             </div>
             <button
@@ -207,6 +207,7 @@
 import { ref, computed, onMounted } from "vue";
 import { enrollmentService } from "@/services/enrollment.service";
 import type { EnrollmentListItem } from "@/types/enrollment";
+import { formatDate } from "@/utils/format";
 
 const enrollments = ref<EnrollmentListItem[]>([]);
 const loading = ref(true);
@@ -255,14 +256,6 @@ const filteredEnrollments = computed(() => {
 
   return list;
 });
-
-function formatDate(s: string) {
-  return new Date(s).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 function canRequestRefund(e: EnrollmentListItem): boolean {
   if ((e.amountPaid ?? 0) <= 0) return false;
