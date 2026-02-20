@@ -1,5 +1,7 @@
 import { Hono } from "hono";
 import { createDb } from "../../db";
+import { NotificationsRepository } from "../notifications/repository";
+import { NotificationsService } from "../notifications/service";
 import { InstructorRatingsService } from "./service";
 import { successResponse } from "../../shared/responses";
 import { rateInstructorSchema } from "./schemas";
@@ -39,6 +41,14 @@ export function createInstructorRatingsRouter(env: Env) {
     const db = createDb(env.DB);
     const service = new InstructorRatingsService(db);
     const result = await service.rateInstructor(instructorId, user.sub, input);
+    const notifService = new NotificationsService(new NotificationsRepository(db));
+    await notifService.create({
+      userId: instructorId,
+      type: "instructor_rating",
+      title: "Nueva calificación",
+      body: "Un alumno te ha dejado una calificación.",
+      metadata: { instructorId, rating: input.rating },
+    });
     return successResponse(c, result);
   });
 

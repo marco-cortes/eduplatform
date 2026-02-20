@@ -62,7 +62,7 @@
             <div class="flex-1 min-w-0">
               <p class="font-medium text-slate-900">{{ n.title }}</p>
               <p v-if="n.body" class="text-slate-600 text-sm mt-1">{{ n.body }}</p>
-              <span class="text-slate-400 text-xs mt-2 block">{{ formatDateTime(n.createdAt, userTimezone) }}</span>
+              <span class="text-slate-400 text-xs mt-2 block">{{ formatDateTime(n.createdAt) }}</span>
             </div>
             <span v-if="!n.readAt" class="shrink-0 w-2 h-2 rounded-full bg-primary-500 mt-2" />
           </div>
@@ -98,7 +98,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useNotificationStore } from "@/stores/notification";
-import { authService } from "@/services/auth.service";
 import { formatDateTime } from "@/utils/format";
 import AppErrorMessage from "@/components/ui/AppErrorMessage.vue";
 import AppCard from "@/components/ui/AppCard.vue";
@@ -107,7 +106,6 @@ import type { Notification, NotificationType } from "@/types/notification";
 
 const notificationStore = useNotificationStore();
 const markingAll = ref(false);
-const userTimezone = ref<string | undefined>();
 
 const ICON_PATHS: Record<string, string> = {
   purchase_success: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
@@ -171,13 +169,7 @@ function goToPage(page: number) {
   notificationStore.fetchNotifications(page, false);
 }
 
-onMounted(async () => {
-  try {
-    const info = await authService.getAccountInfo();
-    userTimezone.value = info?.timezone;
-  } catch {
-    // use browser default
-  }
+onMounted(() => {
   notificationStore.fetchNotifications(1, false);
 });
 </script>

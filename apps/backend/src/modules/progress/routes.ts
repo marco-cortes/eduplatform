@@ -1,5 +1,7 @@
 import { Hono } from "hono";
 import { createDb } from "../../db";
+import { NotificationsRepository } from "../notifications/repository";
+import { NotificationsService } from "../notifications/service";
 import { ProgressRepository } from "./repository";
 import { ProgressService } from "./service";
 import { authMiddleware } from "../../middleware/auth";
@@ -46,6 +48,17 @@ export function createProgressRouter(env: Env) {
         lessonId,
         input.positionSeconds
       );
+      if (result.courseJustCompleted && result.enrollmentId && result.courseId) {
+        const db = createDb(env.DB);
+        const notifService = new NotificationsService(new NotificationsRepository(db));
+        await notifService.create({
+          userId: user.sub,
+          type: "course_completed",
+          title: "¡Curso completado!",
+          body: "Has completado el curso. Puedes ver y descargar tu certificado.",
+          metadata: { enrollmentId: result.enrollmentId, courseId: result.courseId },
+        });
+      }
       return successResponse(c, result);
     } catch (e) {
       if ((e as { name?: string }).name === "NotFoundError") {
@@ -110,6 +123,17 @@ export function createProgressRouter(env: Env) {
         user.sub,
         input.answers
       );
+      if (result.courseJustCompleted && result.enrollmentId && result.courseId) {
+        const db = createDb(env.DB);
+        const notifService = new NotificationsService(new NotificationsRepository(db));
+        await notifService.create({
+          userId: user.sub,
+          type: "course_completed",
+          title: "¡Curso completado!",
+          body: "Has completado el curso. Puedes ver y descargar tu certificado.",
+          metadata: { enrollmentId: result.enrollmentId, courseId: result.courseId },
+        });
+      }
       return successResponse(c, result);
     } catch (e) {
       if ((e as { name?: string }).name === "NotFoundError") {

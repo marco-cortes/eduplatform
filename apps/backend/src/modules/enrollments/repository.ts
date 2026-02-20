@@ -61,6 +61,14 @@ export class EnrollmentsRepository {
     });
   }
 
+  async getEnrolledUserIdsByCourse(courseId: string): Promise<string[]> {
+    const rows = await this.db
+      .select({ userId: enrollments.userId })
+      .from(enrollments)
+      .where(and(eq(enrollments.courseId, courseId), eq(enrollments.status, "active")));
+    return rows.map((r) => r.userId);
+  }
+
   async getEnrollmentsByUser(userId: string) {
     return this.db
       .select({

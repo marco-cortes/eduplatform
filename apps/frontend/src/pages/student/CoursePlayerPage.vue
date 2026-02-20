@@ -590,11 +590,15 @@ function goToNext() {
 }
 
 function onTimeUpdate(currentTime: number) {
-  if (!currentLesson.value || !playerData.value) return;
+  const lesson = currentLesson.value;
+  const data = playerData.value;
+  if (!lesson || !data) return;
   const pos = Math.floor(currentTime);
+  const enrollmentId = data.enrollmentId;
+  const lessonId = lesson.id;
   clearTimeout(savePositionTimeout ?? undefined);
   savePositionTimeout = setTimeout(() => {
-    progressService.updateLastLesson(playerData.value!.enrollmentId, currentLesson.value!.id, pos).catch(() => {});
+    progressService.updateLastLesson(enrollmentId, lessonId, pos).catch(() => {});
   }, 2000);
 }
 

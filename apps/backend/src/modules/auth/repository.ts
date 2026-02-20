@@ -31,6 +31,14 @@ export class AuthRepository {
     return user;
   }
 
+  async listUserIdsByRole(role: string): Promise<string[]> {
+    const rows = await this.db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.role, role));
+    return rows.map((r) => r.id);
+  }
+
   async findUserByOAuth(provider: string, oauthId: string) {
     const [user] = await this.db
       .select()
@@ -53,6 +61,11 @@ export class AuthRepository {
     avatarUrl?: string;
     headline?: string;
     bio?: string;
+    expertise?: string | null;
+    experienceYears?: number | null;
+    websiteUrl?: string | null;
+    phone?: string | null;
+    linkedinUrl?: string | null;
     oauthProvider?: string;
     oauthId?: string;
     emailVerifiedAt?: string;
@@ -80,6 +93,11 @@ export class AuthRepository {
       avatarUrl: data.avatarUrl ?? null,
       headline: data.headline ?? null,
       bio: data.bio ?? null,
+      expertise: data.expertise ?? null,
+      experienceYears: data.experienceYears ?? null,
+      websiteUrl: data.websiteUrl ?? null,
+      phone: data.phone ?? null,
+      linkedinUrl: data.linkedinUrl ?? null,
     });
 
     await this.db.insert(userNotificationSettings).values({

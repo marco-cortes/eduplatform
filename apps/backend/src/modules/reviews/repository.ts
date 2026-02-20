@@ -20,6 +20,7 @@ export class ReviewsRepository {
         reviewText: courseReviews.reviewText,
         createdAt: courseReviews.createdAt,
         displayName: userProfiles.displayName,
+        avatarUrl: userProfiles.avatarUrl,
       })
       .from(courseReviews)
       .innerJoin(users, eq(courseReviews.userId, users.id))

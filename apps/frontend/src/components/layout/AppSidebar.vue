@@ -1,21 +1,21 @@
 <template>
   <aside
-    class="fixed inset-y-0 left-0 z-50 flex flex-col w-64 bg-slate-900 text-slate-200 shadow-xl transition-transform duration-200 ease-out lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-50 flex flex-col w-64 bg-primary-900 text-primary-100 shadow-xl transition-transform duration-200 ease-out lg:translate-x-0"
     :class="{ '-translate-x-full': !open }"
     aria-label="Navegación principal"
   >
     <!-- Logo -->
-    <div class="flex h-14 shrink-0 items-center justify-between border-b border-slate-700/50 px-4 lg:border-0">
+    <div class="flex h-14 shrink-0 items-center justify-between border-b border-primary-800/60 px-4 lg:border-0">
       <router-link
         to="/"
-        class="font-display font-bold text-lg text-white hover:text-primary-300 transition-colors"
+        class="font-display font-bold text-lg text-white hover:text-primary-200 transition-colors"
         @click="onNavigate"
       >
         EduPlatform
       </router-link>
       <button
         type="button"
-        class="lg:hidden p-2 rounded-lg text-slate-400 hover:bg-slate-700/50 hover:text-white"
+        class="lg:hidden p-2 rounded-lg text-primary-300 hover:bg-primary-800/60 hover:text-white"
         aria-label="Cerrar menú"
         @click="emit('update:open', false)"
       >
@@ -28,7 +28,7 @@
     <nav class="sidebar-nav flex-1 overflow-y-auto py-4 px-3 space-y-6">
       <!-- Descubrir (todos) -->
       <div>
-        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-primary-400">
           {{ $t('nav.sidebar.discover') }}
         </p>
         <ul class="space-y-0.5">
@@ -36,7 +36,7 @@
             <router-link
               to="/"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/') && $route.path === '/' ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/') && $route.path === '/' ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -49,7 +49,7 @@
             <router-link
               to="/courses"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/courses') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/courses') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +63,7 @@
 
       <!-- Mi cuenta (autenticado) -->
       <div v-if="authStore.isAuthenticated">
-        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-primary-400">
           {{ $t('nav.sidebar.account') }}
         </p>
         <ul class="space-y-0.5">
@@ -71,7 +71,7 @@
             <router-link
               to="/account"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/account') && $route.path === '/account' ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/account') && $route.path === '/account' ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,7 +84,7 @@
             <router-link
               to="/account/my-courses"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/account/my-courses') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/account/my-courses') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -98,7 +98,7 @@
             <router-link
               to="/account/billing"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/account/billing') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/account/billing') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,7 +111,7 @@
             <router-link
               to="/account/notifications"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/account/notifications') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/account/notifications') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,7 +125,7 @@
 
       <!-- Instructor (rol instructor o admin) -->
       <div v-if="isInstructor">
-        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-primary-400">
           {{ $t('nav.sidebar.instructor') }}
         </p>
         <ul class="space-y-0.5">
@@ -133,7 +133,7 @@
             <router-link
               to="/instructor"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/instructor') && $route.path === '/instructor' ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/instructor') && $route.path === '/instructor' ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,7 +147,7 @@
             <router-link
               to="/instructor/analytics"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/instructor/analytics') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/instructor/analytics') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -160,7 +160,7 @@
             <router-link
               to="/instructor/courses/new"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/instructor/courses/new') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/instructor/courses/new') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,7 +174,7 @@
 
       <!-- Admin (solo rol admin) -->
       <div v-if="authStore.user?.role === 'admin'">
-        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-primary-400">
           {{ $t('nav.sidebar.admin') }}
         </p>
         <ul class="space-y-0.5">
@@ -182,7 +182,7 @@
             <router-link
               to="/admin"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin') && $route.path === '/admin' ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin') && $route.path === '/admin' ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -195,7 +195,7 @@
             <router-link
               to="/admin/users"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/users') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/users') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -208,7 +208,7 @@
             <router-link
               to="/admin/instructors"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/instructors') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/instructors') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -222,7 +222,7 @@
             <router-link
               to="/admin/courses"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/courses') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/courses') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -235,7 +235,7 @@
             <router-link
               to="/admin/categories"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/categories') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/categories') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -248,7 +248,7 @@
             <router-link
               to="/admin/coupons"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/coupons') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/coupons') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -261,7 +261,7 @@
             <router-link
               to="/admin/banners"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/banners') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/banners') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -274,7 +274,7 @@
             <router-link
               to="/admin/cms"
               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-              :class="isActive('/admin/cms') ? 'bg-primary-600 text-white' : 'text-slate-300 hover:bg-slate-700/50 hover:text-white'"
+              :class="isActive('/admin/cms') ? 'bg-primary-600 text-white' : 'text-primary-200 hover:bg-primary-800/70 hover:text-white'"
               @click="onNavigate"
             >
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -290,11 +290,11 @@
     <!-- Ver sitio (si estamos en admin o instructor) -->
     <div
       v-if="authStore.isAuthenticated && (isInstructor || authStore.user?.role === 'admin')"
-      class="shrink-0 border-t border-slate-700/50 p-3"
+      class="shrink-0 border-t border-primary-800/60 p-3"
     >
       <router-link
         to="/"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-400 hover:bg-slate-700/50 hover:text-white transition-colors"
+        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-primary-300 hover:bg-primary-800/70 hover:text-white transition-colors"
         @click="onNavigate"
       >
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -340,20 +340,20 @@ function onNavigate() {
 
 <style scoped>
 .sidebar-nav {
-  scrollbar-color: rgb(51 65 85) rgb(15 23 42); /* thumb slate-700, track slate-900 */
+  scrollbar-color: rgb(7 89 133) rgb(12 74 110); /* primary-800, primary-900 */
   scrollbar-width: thin;
 }
 .sidebar-nav::-webkit-scrollbar {
   width: 6px;
 }
 .sidebar-nav::-webkit-scrollbar-track {
-  background: rgb(15 23 42); /* slate-900 */
+  background: rgb(12 74 110); /* primary-900 */
 }
 .sidebar-nav::-webkit-scrollbar-thumb {
-  background: rgb(51 65 85); /* slate-700 */
+  background: rgb(7 89 133); /* primary-800 */
   border-radius: 3px;
 }
 .sidebar-nav::-webkit-scrollbar-thumb:hover {
-  background: rgb(71 85 105); /* slate-600 */
+  background: rgb(3 105 161); /* primary-700 */
 }
 </style>

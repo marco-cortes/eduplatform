@@ -120,6 +120,7 @@
     "profileUpdated": "Perfil actualizado.",
     "saving": "Guardando...",
     "saveProfile": "Guardar perfil",
+    "viewPublicProfile": "Ver perfil público",
     "changePassword": "Cambiar contraseña",
     "setPassword": "Establecer contraseña",
     "signedUpWithOAuth": "Te registraste con {provider}. Establece una contraseña para iniciar sesión también con email.",
@@ -190,7 +191,9 @@
     "editRating": "Editar tu valoración",
     "anonymous": "Anónimo",
     "deleteRating": "Eliminar valoración",
-    "deleteRatingConfirm": "¿Eliminar tu valoración?"
+    "deleteRatingConfirm": "¿Eliminar tu valoración?",
+    "showMore": "Ver más",
+    "showLess": "Ocultar"
   },
   "admin": {
     "dashboard": "Panel",

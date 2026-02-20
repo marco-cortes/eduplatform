@@ -7,6 +7,7 @@ export type Review = {
   reviewText: string | null;
   createdAt: string;
   displayName: string | null;
+  avatarUrl?: string | null;
 };
 
 export type ReviewsResponse = {

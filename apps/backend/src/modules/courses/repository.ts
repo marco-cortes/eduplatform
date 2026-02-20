@@ -92,6 +92,13 @@ export class CourseRepository {
       .orderBy(desc(courses.updatedAt));
   }
 
+  async listAll() {
+    return this.db
+      .select()
+      .from(courses)
+      .orderBy(desc(courses.updatedAt));
+  }
+
   async update(
     id: string,
     data: Partial<{

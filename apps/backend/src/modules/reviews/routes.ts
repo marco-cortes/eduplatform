@@ -1,5 +1,8 @@
 import { Hono } from "hono";
 import { createDb } from "../../db";
+import { CourseRepository } from "../courses/repository";
+import { NotificationsRepository } from "../notifications/repository";
+import { NotificationsService } from "../notifications/service";
 import { ReviewsRepository } from "./repository";
 import { authMiddleware } from "../../middleware/auth";
 import { successResponse, paginatedResponse } from "../../shared/responses";
@@ -81,6 +84,18 @@ export function createReviewsRouter(env: Env) {
       rating: input.rating,
       reviewText: input.reviewText,
     });
+    const course = await new CourseRepository(createDb(env.DB)).findById(courseId);
+    if (course?.instructorId) {
+      const db = createDb(env.DB);
+      const notifService = new NotificationsService(new NotificationsRepository(db));
+      await notifService.create({
+        userId: course.instructorId,
+        type: "new_review",
+        title: "Nueva reseña en tu curso",
+        body: `Has recibido una reseña de ${input.rating} estrellas en "${course.title}".`,
+        metadata: { courseId, reviewId: id },
+      });
+    }
     const created = await repo.findByUserAndCourse(user.sub, courseId);
     return successResponse(c, created, 201);
   });

@@ -9,6 +9,7 @@ import {
   ForbiddenError,
 } from "../../shared/errors";
 import type { RegisterInstructorInput } from "./schemas";
+import type { NotificationsService } from "../notifications/service";
 
 const VERIFICATION_EXP_HOURS = 24;
 
@@ -22,7 +23,8 @@ export class InstructorService {
   constructor(
     private db: ReturnType<typeof createDb>,
     private resendKey: string,
-    private appUrl: string
+    private appUrl: string,
+    private notificationsService: NotificationsService | null = null
   ) {}
 
   private get instructorRepo() {
@@ -56,6 +58,11 @@ export class InstructorService {
       displayName: input.displayName,
       headline: input.headline,
       bio: input.bio,
+      expertise: input.expertise,
+      experienceYears: input.experienceYears,
+      websiteUrl: input.websiteUrl ?? null,
+      phone: input.phone ?? null,
+      linkedinUrl: input.linkedinUrl ?? null,
       role: "instructor_pending",
     });
 
@@ -90,6 +97,21 @@ export class InstructorService {
       html: getVerificationEmailHtml(this.appUrl, token),
     });
 
+    if (this.notificationsService) {
+      const adminIds = await this.authRepo.listUserIdsByRole("admin");
+      const title = "Nueva solicitud de instructor";
+      const body = `${input.displayName ?? input.email} ha solicitado darse de alta como instructor. Revisa la solicitud en el panel de administración.`;
+      for (const adminId of adminIds) {
+        await this.notificationsService.create({
+          userId: adminId,
+          type: "instructor_request",
+          title,
+          body,
+          metadata: { applicationId, email: input.email, displayName: input.displayName ?? null },
+        });
+      }
+    }
+
     return {
       success: true,
       message: "Application submitted. Verify your email. You will be notified once approved.",
@@ -103,6 +125,19 @@ export class InstructorService {
     );
     if (!result) {
       throw new NotFoundError("Pending application not found");
+    }
+
+    const app = await this.instructorRepo.findApplicationById(applicationId);
+    if (app) {
+      await this.authRepo.updateProfile(result.userId, {
+        headline: app.headline,
+        bio: app.bio,
+        expertise: app.expertise,
+        experienceYears: app.experienceYears,
+        websiteUrl: app.websiteUrl ?? null,
+        phone: app.phone ?? null,
+        linkedinUrl: app.linkedinUrl ?? null,
+      });
     }
 
     await this.authRepo.updateUser(result.userId, {

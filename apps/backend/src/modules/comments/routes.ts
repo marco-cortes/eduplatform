@@ -1,5 +1,8 @@
 import { Hono } from "hono";
 import { createDb } from "../../db";
+import { CourseRepository } from "../courses/repository";
+import { NotificationsRepository } from "../notifications/repository";
+import { NotificationsService } from "../notifications/service";
 import { CommentsRepository } from "./repository";
 import { authMiddleware } from "../../middleware/auth";
 import { successResponse } from "../../shared/responses";
@@ -42,6 +45,30 @@ export function createCommentsRouter(env: Env) {
       parentId: input.parentId,
       content: input.content.trim(),
     });
+    const db = createDb(env.DB);
+    const notifService = new NotificationsService(new NotificationsRepository(db));
+    const course = await new CourseRepository(db).findById(courseId);
+    if (course?.instructorId && course.instructorId !== user.sub) {
+      await notifService.create({
+        userId: course.instructorId,
+        type: "new_comment",
+        title: "Nuevo comentario en tu curso",
+        body: `Hay un nuevo comentario en "${course.title}".`,
+        metadata: { courseId, commentId: id },
+      });
+    }
+    if (input.parentId) {
+      const parent = await repo.findById(input.parentId);
+      if (parent && parent.userId !== user.sub) {
+        await notifService.create({
+          userId: parent.userId,
+          type: "comment_reply",
+          title: "Respuesta a tu comentario",
+          body: `Alguien ha respondido a tu comentario en el curso.`,
+          metadata: { courseId, commentId: id, parentId: input.parentId },
+        });
+      }
+    }
     const created = await repo.findById(id);
     return successResponse(c, created, 201);
   });

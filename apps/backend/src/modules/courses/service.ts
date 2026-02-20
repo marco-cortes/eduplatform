@@ -85,6 +85,15 @@ export class CourseService {
     return this.repo.listByInstructor(instructorId);
   }
 
+  async listAllCourses() {
+    return this.repo.listAll();
+  }
+
+  async getCourseOwnerId(courseId: string): Promise<string | null> {
+    const course = await this.repo.findById(courseId);
+    return course?.instructorId ?? null;
+  }
+
   async updateCourse(
     courseId: string,
     instructorId: string,

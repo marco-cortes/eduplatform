@@ -120,6 +120,7 @@
     "profileUpdated": "Profile updated.",
     "saving": "Saving...",
     "saveProfile": "Save profile",
+    "viewPublicProfile": "View public profile",
     "changePassword": "Change password",
     "setPassword": "Set password",
     "signedUpWithOAuth": "You signed up with {provider}. Set a password to also log in with email.",
@@ -190,7 +191,9 @@
     "editRating": "Edit your rating",
     "anonymous": "Anonymous",
     "deleteRating": "Delete rating",
-    "deleteRatingConfirm": "Delete your rating?"
+    "deleteRatingConfirm": "Delete your rating?",
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "admin": {
     "dashboard": "Dashboard",

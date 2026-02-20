@@ -1,6 +1,11 @@
 import { Hono } from "hono";
 import { createDb } from "../../db";
 import { CourseService } from "./service";
+import { CourseRepository } from "./repository";
+import { AuthRepository } from "../auth/repository";
+import { EnrollmentsRepository } from "../enrollments/repository";
+import { NotificationsRepository } from "../notifications/repository";
+import { NotificationsService } from "../notifications/service";
 import { successResponse } from "../../shared/responses";
 import {
   createCourseSchema,
@@ -52,7 +57,9 @@ export function createCourseRouter(env: Env) {
   instructorApp.get("/my-courses", async (c) => {
     const user = c.get("user");
     const service = createCourseService(env);
-    const list = await service.listCoursesByInstructor(user.sub);
+    const list = user.role === "admin"
+      ? await service.listAllCourses()
+      : await service.listCoursesByInstructor(user.sub);
     return successResponse(c, { courses: list });
   });
 
@@ -69,7 +76,9 @@ export function createCourseRouter(env: Env) {
     const courseId = c.req.param("courseId");
     const user = c.get("user");
     const service = createCourseService(env);
-    const course = await service.getCourseForInstructor(courseId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    const course = await service.getCourseForInstructor(courseId, effectiveId);
     return successResponse(c, course);
   });
 
@@ -79,7 +88,9 @@ export function createCourseRouter(env: Env) {
     const input = updateCourseSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.updateCourse(courseId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.updateCourse(courseId, effectiveId, input);
     return successResponse(c, { success: true });
   });
 
@@ -87,7 +98,26 @@ export function createCourseRouter(env: Env) {
     const courseId = c.req.param("courseId");
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.submitForReview(courseId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.submitForReview(courseId, effectiveId);
+    const db = createDb(env.DB);
+    const course = await new CourseRepository(db).findById(courseId);
+    if (course) {
+      const adminIds = await new AuthRepository(db).listUserIdsByRole("admin");
+      const notifService = new NotificationsService(new NotificationsRepository(db));
+      const title = "Nuevo curso pendiente de revisión";
+      const body = `El curso "${course.title}" ha sido enviado para aprobación.`;
+      for (const adminId of adminIds) {
+        await notifService.create({
+          userId: adminId,
+          type: "course_requested",
+          title,
+          body,
+          metadata: { courseId },
+        });
+      }
+    }
     return successResponse(c, { success: true });
   });
 
@@ -95,7 +125,9 @@ export function createCourseRouter(env: Env) {
     const courseId = c.req.param("courseId");
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.publishCourse(courseId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.publishCourse(courseId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -103,7 +135,9 @@ export function createCourseRouter(env: Env) {
     const courseId = c.req.param("courseId");
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.unpublishCourse(courseId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.unpublishCourse(courseId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -114,7 +148,9 @@ export function createCourseRouter(env: Env) {
     const { title, sortOrder } = createSectionSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    const section = await service.addSection(courseId, user.sub, title, sortOrder);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    const section = await service.addSection(courseId, effectiveId, title, sortOrder);
     return successResponse(c, section, 201);
   });
 
@@ -124,7 +160,9 @@ export function createCourseRouter(env: Env) {
     const input = updateSectionSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.updateSection(courseId, sectionId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.updateSection(courseId, sectionId, effectiveId, input);
     return successResponse(c, { success: true });
   });
 
@@ -134,7 +172,9 @@ export function createCourseRouter(env: Env) {
     const { ids } = reorderSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.reorderSections(courseId, user.sub, ids);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.reorderSections(courseId, effectiveId, ids);
     return successResponse(c, { success: true });
   });
 
@@ -142,7 +182,9 @@ export function createCourseRouter(env: Env) {
     const { courseId, sectionId } = c.req.param();
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.deleteSection(courseId, sectionId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.deleteSection(courseId, sectionId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -153,7 +195,9 @@ export function createCourseRouter(env: Env) {
     const input = createLessonSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    const lesson = await service.addLesson(courseId, sectionId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    const lesson = await service.addLesson(courseId, sectionId, effectiveId, input);
     return successResponse(c, lesson, 201);
   });
 
@@ -163,7 +207,9 @@ export function createCourseRouter(env: Env) {
     const input = updateLessonSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.updateLesson(courseId, sectionId, lessonId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.updateLesson(courseId, sectionId, lessonId, effectiveId, input);
     return successResponse(c, { success: true });
   });
 
@@ -173,7 +219,9 @@ export function createCourseRouter(env: Env) {
     const { ids } = reorderSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.reorderLessons(courseId, sectionId, user.sub, ids);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.reorderLessons(courseId, sectionId, effectiveId, ids);
     return successResponse(c, { success: true });
   });
 
@@ -181,7 +229,9 @@ export function createCourseRouter(env: Env) {
     const { courseId, sectionId, lessonId } = c.req.param();
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.deleteLesson(courseId, sectionId, lessonId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.deleteLesson(courseId, sectionId, lessonId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -192,7 +242,9 @@ export function createCourseRouter(env: Env) {
     const input = createResourceSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    const resource = await service.addResource(courseId, sectionId, lessonId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    const resource = await service.addResource(courseId, sectionId, lessonId, effectiveId, input);
     return successResponse(c, resource, 201);
   });
 
@@ -200,7 +252,9 @@ export function createCourseRouter(env: Env) {
     const { courseId, sectionId, lessonId, resourceId } = c.req.param();
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.deleteResource(courseId, sectionId, lessonId, resourceId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.deleteResource(courseId, sectionId, lessonId, resourceId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -211,7 +265,9 @@ export function createCourseRouter(env: Env) {
     const input = createQuizSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    const quiz = await service.addQuiz(courseId, sectionId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    const quiz = await service.addQuiz(courseId, sectionId, effectiveId, input);
     return successResponse(c, quiz, 201);
   });
 
@@ -221,7 +277,9 @@ export function createCourseRouter(env: Env) {
     const input = updateQuizSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.updateQuiz(courseId, sectionId, quizId, user.sub, input);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.updateQuiz(courseId, sectionId, quizId, effectiveId, input);
     return successResponse(c, { success: true });
   });
 
@@ -229,7 +287,9 @@ export function createCourseRouter(env: Env) {
     const { courseId, sectionId, quizId } = c.req.param();
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.deleteQuiz(courseId, sectionId, quizId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.deleteQuiz(courseId, sectionId, quizId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -239,7 +299,9 @@ export function createCourseRouter(env: Env) {
     const input = createQuizQuestionSchema.parse(body);
     const user = c.get("user");
     const service = createCourseService(env);
-    const question = await service.addQuizQuestion(courseId, sectionId, quizId, user.sub, {
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    const question = await service.addQuizQuestion(courseId, sectionId, quizId, effectiveId, {
       questionText: input.questionText,
       questionType: input.questionType as "multiple_choice" | "true_false",
       options: input.options,
@@ -252,7 +314,9 @@ export function createCourseRouter(env: Env) {
     const { courseId, sectionId, quizId, questionId } = c.req.param();
     const user = c.get("user");
     const service = createCourseService(env);
-    await service.deleteQuizQuestion(courseId, sectionId, quizId, questionId, user.sub);
+    const effectiveId = user.role === "admin" ? await service.getCourseOwnerId(courseId) : user.sub;
+    if (!effectiveId) return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    await service.deleteQuizQuestion(courseId, sectionId, quizId, questionId, effectiveId);
     return successResponse(c, { success: true });
   });
 
@@ -285,6 +349,28 @@ export function createCourseRouter(env: Env) {
     const user = c.get("user");
     const service = createCourseService(env);
     await service.approveCourse(courseId, user.sub);
+    const db = createDb(env.DB);
+    const course = await new CourseRepository(db).findById(courseId);
+    const notifService = new NotificationsService(new NotificationsRepository(db));
+    if (course?.instructorId) {
+      await notifService.create({
+        userId: course.instructorId,
+        type: "course_approved",
+        title: "Curso aprobado",
+        body: `Tu curso "${course.title}" ha sido aprobado. Ya puedes publicarlo.`,
+        metadata: { courseId },
+      });
+    }
+    const enrolledUserIds = await new EnrollmentsRepository(db).getEnrolledUserIdsByCourse(courseId);
+    for (const userId of enrolledUserIds) {
+      await notifService.create({
+        userId,
+        type: "course_updated",
+        title: "Curso actualizado",
+        body: `El curso "${course?.title ?? "en el que estás inscrito"}" se ha actualizado con nuevo contenido.`,
+        metadata: { courseId },
+      });
+    }
     return successResponse(c, { success: true });
   });
 

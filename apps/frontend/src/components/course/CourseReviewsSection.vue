@@ -60,8 +60,18 @@
     <ul v-else-if="reviews.length" class="space-y-0 divide-y divide-slate-100">
       <li v-for="r in reviews" :key="r.id" class="py-6 first:pt-0">
         <div class="flex items-start gap-4">
-          <div class="w-11 h-11 rounded-full bg-primary-100 flex items-center justify-center shrink-0">
-            <span class="text-primary-600 font-semibold text-sm">
+          <div class="w-11 h-11 rounded-full bg-primary-100 flex items-center justify-center shrink-0 overflow-hidden">
+            <img
+              v-if="r.avatarUrl && !avatarFailed.has(r.id)"
+              :src="r.avatarUrl"
+              :alt="r.displayName ?? ''"
+              class="w-full h-full object-cover"
+              @error="markAvatarFailed(r.id)"
+            />
+            <span
+              v-if="!r.avatarUrl || avatarFailed.has(r.id)"
+              class="text-primary-600 font-semibold text-sm"
+            >
               {{ (r.displayName ?? '?')[0].toUpperCase() }}
             </span>
           </div>
@@ -97,6 +107,11 @@ const myReview = ref<Review | null>(null);
 const loading = ref(true);
 const submitting = ref(false);
 const reviewForm = reactive({ rating: 0, text: "" });
+const avatarFailed = ref<Set<string>>(new Set());
+
+function markAvatarFailed(id: string) {
+  avatarFailed.value = new Set(avatarFailed.value).add(id);
+}
 
 async function load() {
   loading.value = true;
@@ -109,6 +124,7 @@ async function load() {
     reviewsMeta.total = listRes.meta.total;
     reviewsMeta.avgRating = listRes.meta.avgRating;
     myReview.value = me;
+    avatarFailed.value = new Set();
     if (me) {
       reviewForm.rating = me.rating;
       reviewForm.text = me.reviewText ?? "";

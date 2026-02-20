@@ -52,9 +52,19 @@
               <p v-if="profile.headline" class="mt-2 text-primary-600 font-medium">
                 {{ profile.headline }}
               </p>
-              <p v-if="profile.bio" class="mt-4 text-slate-600 leading-relaxed max-w-2xl">
-                {{ profile.bio }}
-              </p>
+              <div v-if="profile.bio" class="mt-4 max-w-2xl">
+                <p class="text-slate-600 leading-relaxed whitespace-pre-line">
+                  {{ bioIsLong && !bioExpanded ? bioTruncated : profile.bio }}
+                </p>
+                <button
+                  v-if="bioIsLong"
+                  type="button"
+                  @click="bioExpanded = !bioExpanded"
+                  class="mt-2 text-sm font-medium text-primary-600 hover:text-primary-700 hover:underline"
+                >
+                  {{ bioExpanded ? $t('instructor.showLess') : $t('instructor.showMore') }}
+                </button>
+              </div>
               <!-- Rating summary -->
               <div v-if="profile.totalRatings > 0" class="mt-4 flex items-center gap-2">
                 <div class="flex gap-0.5 text-amber-500">
@@ -290,6 +300,13 @@ const ratingsList = ref<InstructorRating[]>([]);
 const deleteRatingLoading = ref(false);
 const confirmDeleteRatingOpen = ref(false);
 
+const BIO_MAX_LENGTH = 350;
+const bioExpanded = ref(false);
+const bioIsLong = computed(() => (profile.value?.bio?.length ?? 0) > BIO_MAX_LENGTH);
+const bioTruncated = computed(() =>
+  profile.value?.bio ? profile.value.bio.slice(0, BIO_MAX_LENGTH) + "…" : ""
+);
+
 const canRate = computed(
   () =>
     authStore.isAuthenticated &&
@@ -315,6 +332,7 @@ async function fetchProfile() {
   loading.value = true;
   error.value = null;
   profile.value = null;
+  bioExpanded.value = false;
   ratingForm.value = { rating: 0, comment: "" };
   myRating.value = null;
   showRatingForm.value = true;

@@ -3,6 +3,8 @@ import { createDb } from "../../db";
 import { InstructorService } from "./service";
 import { createInstructorAnalyticsRouter } from "../instructor-analytics/routes";
 import { DiscoveryRepository } from "../discovery/repository";
+import { NotificationsRepository } from "../notifications/repository";
+import { NotificationsService } from "../notifications/service";
 import { successResponse } from "../../shared/responses";
 import {
   registerInstructorSchema,
@@ -16,10 +18,13 @@ import type { Env } from "../../config";
 
 function createInstructorService(env: Env) {
   const db = createDb(env.DB);
+  const notifRepo = new NotificationsRepository(db);
+  const notifService = new NotificationsService(notifRepo);
   return new InstructorService(
     db,
     env.RESEND_API_KEY ?? "",
-    env.APP_URL ?? "http://localhost:5173"
+    env.APP_URL ?? "http://localhost:5173",
+    notifService
   );
 }
 

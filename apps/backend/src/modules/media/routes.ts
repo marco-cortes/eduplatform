@@ -1,4 +1,6 @@
 import { Hono } from "hono";
+import { createDb } from "../../db";
+import { CourseRepository } from "../courses/repository";
 import { MediaRepository } from "./repository";
 import { MediaService } from "./service";
 import { successResponse } from "../../shared/responses";
@@ -37,7 +39,7 @@ export function createMediaRouter(env: Env) {
 
   const instructorMedia = new Hono<{ Bindings: Env; Variables: AuthVariables }>()
     .use(authMiddleware)
-    .use(requireRoles("instructor"));
+    .use(requireRoles("instructor", "admin"));
 
   instructorMedia.post("/course-thumbnail", async (c) => {
     const user = c.get("user");
@@ -50,7 +52,13 @@ export function createMediaRouter(env: Env) {
     if (!file || typeof file === "string") {
       return c.json({ success: false, error: { message: "file required" } }, 400);
     }
-    const result = await service.uploadCourseThumbnail(user.sub, courseId, file as File, getMediaBaseUrl(c, env));
+    const instructorId = user.role === "admin"
+      ? (await new CourseRepository(createDb(env.DB)).findById(courseId))?.instructorId ?? null
+      : user.sub;
+    if (!instructorId) {
+      return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    }
+    const result = await service.uploadCourseThumbnail(instructorId, courseId, file as File, getMediaBaseUrl(c, env));
     return successResponse(c, result, 201);
   });
 
@@ -63,7 +71,13 @@ export function createMediaRouter(env: Env) {
     if (!courseId || !lessonId || typeof file === "string") {
       return c.json({ success: false, error: { message: "courseId, lessonId and file required" } }, 400);
     }
-    const result = await service.uploadLessonVideo(user.sub, courseId, lessonId, file as File, getMediaBaseUrl(c, env));
+    const instructorId = user.role === "admin"
+      ? (await new CourseRepository(createDb(env.DB)).findById(courseId))?.instructorId ?? null
+      : user.sub;
+    if (!instructorId) {
+      return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    }
+    const result = await service.uploadLessonVideo(instructorId, courseId, lessonId, file as File, getMediaBaseUrl(c, env));
     return successResponse(c, result, 201);
   });
 
@@ -76,7 +90,13 @@ export function createMediaRouter(env: Env) {
     if (!courseId || !lessonId || typeof file === "string") {
       return c.json({ success: false, error: { message: "courseId, lessonId and file required" } }, 400);
     }
-    const result = await service.uploadLessonResource(user.sub, courseId, lessonId, file as File, getMediaBaseUrl(c, env));
+    const instructorId = user.role === "admin"
+      ? (await new CourseRepository(createDb(env.DB)).findById(courseId))?.instructorId ?? null
+      : user.sub;
+    if (!instructorId) {
+      return c.json({ success: false, error: { message: "Course not found" } }, 404);
+    }
+    const result = await service.uploadLessonResource(instructorId, courseId, lessonId, file as File, getMediaBaseUrl(c, env));
     return successResponse(c, result, 201);
   });
 

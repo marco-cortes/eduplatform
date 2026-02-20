@@ -45,6 +45,7 @@
               </svg>
               <span class="hidden sm:inline">{{ $t('discovery.browseCourses') }}</span>
             </router-link>
+            <NotificationBell v-if="authStore.isAuthenticated" />
             <LanguageSwitcher />
             <UserMenuDropdown v-if="authStore.isAuthenticated" />
             <template v-else>
@@ -81,6 +82,7 @@ import { useAuthStore } from "@/stores/auth";
 import AppSidebar from "@/components/layout/AppSidebar.vue";
 import SearchBar from "@/components/discovery/SearchBar.vue";
 import UserMenuDropdown from "@/components/UserMenuDropdown.vue";
+import NotificationBell from "@/components/notifications/NotificationBell.vue";
 import LanguageSwitcher from "@/components/LanguageSwitcher.vue";
 
 const authStore = useAuthStore();

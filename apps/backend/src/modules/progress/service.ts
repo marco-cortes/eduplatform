@@ -111,6 +111,7 @@ export class ProgressService {
       answersJson: JSON.stringify(answers),
     });
 
+    let courseJustCompleted = false;
     if (passed) {
       const [completedIds, completedQuizIds, totalLessons, totalQuizzes, existingCompletion] = await Promise.all([
         this.repo.getCompletedLessonIds(enrollmentId),
@@ -122,10 +123,15 @@ export class ProgressService {
       const totalItems = totalLessons + totalQuizzes;
       if (totalItems > 0 && completedIds.size >= totalLessons && completedQuizIds.size >= totalQuizzes && !existingCompletion) {
         await this.repo.createCompletion(createId(), enrollmentId, userId, enrollment.courseId);
+        courseJustCompleted = true;
       }
     }
 
-    return { scorePercent, passed };
+    return {
+      scorePercent,
+      passed,
+      ...(courseJustCompleted && { courseJustCompleted: true, enrollmentId, courseId: enrollment.courseId }),
+    };
   }
 
   async markLessonComplete(enrollmentId: string, userId: string, lessonId: string, positionSeconds: number) {
@@ -149,6 +155,7 @@ export class ProgressService {
     const newLessonCount = alreadyCompleted ? completedIds.size : completedIds.size + 1;
     const totalItems = totalLessons + totalQuizzes;
 
+    let courseJustCompleted = false;
     if (totalItems > 0 && newLessonCount >= totalLessons && completedQuizIds.size >= totalQuizzes) {
       const existing = await this.repo.getCompletion(enrollmentId);
       if (!existing) {
@@ -158,10 +165,14 @@ export class ProgressService {
           userId,
           enrollment.courseId
         );
+        courseJustCompleted = true;
       }
     }
 
-    return { completed: true };
+    return {
+      completed: true,
+      ...(courseJustCompleted && { courseJustCompleted: true, enrollmentId, courseId: enrollment.courseId }),
+    };
   }
 
   async updateLastViewed(enrollmentId: string, userId: string, lessonId: string, positionSeconds: number) {

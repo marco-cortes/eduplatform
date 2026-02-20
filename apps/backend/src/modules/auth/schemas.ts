@@ -43,14 +43,14 @@ const urlOptionalSchema = z
 
 export const updateProfileSchema = z.object({
   displayName: z.string().min(1, "Nombre requerido").max(100).optional(),
-  bio: z.string().max(500).nullish(),
+  bio: z.string().max(1000).nullish(),
   avatarUrl: urlOptionalSchema,
   headline: z.string().max(120).nullish(),
   websiteUrl: urlOptionalSchema,
   linkedinUrl: urlOptionalSchema,
   twitterUrl: urlOptionalSchema,
   youtubeUrl: urlOptionalSchema,
-  expertise: z.string().max(200).nullish(),
+  expertise: z.string().max(500).nullish(),
   experienceYears: z.number().int().min(0).max(99).nullish(),
   languagesSpoken: z.string().max(200).nullish(),
   phone: z.string().max(50).nullish(),

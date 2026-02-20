@@ -133,6 +133,17 @@ export function createEnrollmentsRouter(env: Env) {
     const repo = createEnrollmentsRepo(env);
     const service = new EnrollmentsService(repo, env);
     const result = await service.enrollFree(user.sub, input.courseId);
+    if (result.enrollmentId) {
+      const notifRepo = new NotificationsRepository(createDb(env.DB));
+      const notifService = new NotificationsService(notifRepo);
+      await notifService.create({
+        userId: user.sub,
+        type: "purchase_success",
+        title: "Inscripción exitosa",
+        body: "Te has inscrito correctamente al curso.",
+        metadata: { enrollmentId: result.enrollmentId, courseId: input.courseId },
+      });
+    }
     return successResponse(c, result, 201);
   });
 

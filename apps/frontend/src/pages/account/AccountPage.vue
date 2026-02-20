@@ -142,11 +142,11 @@
           <textarea
             v-model="profileForm.bio"
             rows="3"
-            maxlength="500"
+            maxlength="1000"
             :placeholder="$t('account.bioPlaceholder')"
             class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none"
           />
-          <p class="text-xs text-slate-500 mt-1">{{ (profileForm.bio || '').length }}/500</p>
+          <p class="text-xs text-slate-500 mt-1">{{ (profileForm.bio || '').length }}/1000</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -227,15 +227,34 @@
             />
           </div>
         </div>
-        <p v-if="profileForm.error" class="text-red-600 text-sm">{{ profileForm.error }}</p>
-        <p v-if="profileForm.success" class="text-green-600 text-sm">{{ $t('account.profileUpdated') }}</p>
-        <button
-          type="submit"
-          :disabled="profileForm.loading"
-          class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50"
-        >
-          {{ profileForm.loading ? $t('account.saving') : $t('account.saveProfile') }}
-        </button>
+
+        <div class="flex justify-between items-start">
+          <div class="flex items-center gap-4">
+            <button
+              type="submit"
+              :disabled="profileForm.loading"
+              class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50"
+            >
+              {{ profileForm.loading ? $t('account.saving') : $t('account.saveProfile') }}
+            </button>
+            <div>
+              <p v-if="profileForm.error" class="text-red-600 text-sm">{{ profileForm.error }}</p>
+              <p v-if="profileForm.success" class="text-green-600 text-sm">{{ $t('account.profileUpdated') }}</p>
+            </div>
+          </div>
+          <div v-if="isInstructor">
+            <router-link
+            :to="{ name: 'instructor-profile', params: { instructorId: authStore.user?.id ?? '' } }"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary-600 text-primary-600 font-medium hover:bg-primary-50 transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            {{ $t('account.viewPublicProfile') }}
+          </router-link>
+          </div>
+        </div>
       </form>
     </section>
 
@@ -413,11 +432,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from "vue";
+import { ref, reactive, onMounted, computed } from "vue";
 import { authService, type Session, type AccountInfo, type Profile } from "@/services/auth.service";
 import { mediaService } from "@/services/media.service";
 import { formatDateTime } from "@/utils/format";
 import { useBodyScrollLock } from "@/composables/useBodyScrollLock";
+import { useAuthStore } from "@/stores/auth";
+
+const authStore = useAuthStore();
+const isInstructor = computed(() => {
+  const role = authStore.user?.role;
+  return role === "instructor" || role === "admin";
+});
 
 const accountInfo = ref<AccountInfo | null>(null);
 const accountInfoLoading = ref(true);

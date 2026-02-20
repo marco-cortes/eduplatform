@@ -8,11 +8,15 @@ const notificationTypeEnum = z.enum([
   "purchase_success",
   "new_announcement",
   "new_review",
+  "new_comment",
   "comment_reply",
   "new_course_from_followed_instructor",
   "course_approved",
   "course_requested",
   "instructor_request",
+  "instructor_rating",
+  "course_completed",
+  "course_updated",
 ]);
 
 export const createNotificationSchema = z.object({
