@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --mode development",
     "build": "vue-tsc -b && vite build --mode production",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name eduplatform",
     "preview": "vite preview --mode production"
   },
   "dependencies": {

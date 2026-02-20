@@ -3,7 +3,9 @@
     <header class="border-b border-slate-200 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-          <span class="font-display font-bold text-xl text-primary-600">EduPlatform</span>
+          <router-link to="/" class="hover:opacity-90 transition-opacity">
+            <img src="/logo.svg" alt="EduPlatform" class="h-9 w-auto max-w-[220px]" />
+          </router-link>
           <nav class="flex items-center gap-4">
             <LanguageSwitcher />
             <UserMenuDropdown v-if="authStore.isAuthenticated" />

@@ -8,10 +8,11 @@
     <div class="flex h-14 shrink-0 items-center justify-between border-b border-primary-800/60 px-4 lg:border-0">
       <router-link
         to="/"
-        class="font-display font-bold text-lg text-white hover:text-primary-200 transition-colors"
+        class="flex items-center gap-2.5 hover:opacity-90 transition-opacity min-w-0"
         @click="onNavigate"
       >
-        EduPlatform
+        <img src="/logo-icon.svg" alt="" class="h-10 w-10 shrink-0" aria-hidden="true" />
+        <span class="font-display font-bold text-lg text-white truncate">EduPlatform</span>
       </router-link>
       <button
         type="button"

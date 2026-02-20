@@ -3,11 +3,8 @@
     <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3 sm:gap-6 h-14 sm:h-16">
-          <router-link
-            to="/"
-            class="font-display font-bold text-lg sm:text-xl text-primary-600 hover:text-primary-700 shrink-0"
-          >
-            EduPlatform
+          <router-link to="/" class="shrink-0 hover:opacity-90 transition-opacity">
+            <img src="/logo.svg" alt="EduPlatform" class="h-8 sm:h-9 w-auto max-w-[200px]" />
           </router-link>
           <div class="flex-1 min-w-0 max-w-xl hidden sm:block">
             <SearchBar v-model="searchQuery" />

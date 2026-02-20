@@ -14,8 +14,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <router-link to="/instructor" class="flex items-center gap-2 shrink-0" @click="mobileMenuOpen = false">
-              <span class="font-display font-bold text-lg sm:text-xl text-primary-600">EduPlatform</span>
+            <router-link to="/instructor" class="flex items-center gap-2 shrink-0 hover:opacity-90 transition-opacity" @click="mobileMenuOpen = false">
+              <img src="/logo.svg" alt="EduPlatform" class="h-8 sm:h-9 w-auto max-w-[200px]" />
               <span class="text-slate-500 text-xs sm:text-sm hidden sm:inline">Instructor</span>
             </router-link>
             <nav class="hidden md:flex items-center gap-1">

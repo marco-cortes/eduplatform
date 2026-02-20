@@ -14,8 +14,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <router-link to="/admin" class="flex items-center shrink-0 mr-4 lg:mr-6" @click="mobileMenuOpen = false">
-              <span class="font-display font-bold text-lg sm:text-xl text-primary-600 truncate">EduPlatform Admin</span>
+            <router-link to="/admin" class="flex items-center gap-2 shrink-0 mr-4 lg:mr-6 hover:opacity-90 transition-opacity" @click="mobileMenuOpen = false">
+              <img src="/logo.svg" alt="EduPlatform" class="h-8 sm:h-9 w-auto max-w-[200px]" />
+              <span class="text-slate-600 font-semibold text-sm hidden sm:inline">Admin</span>
             </router-link>
 
             <!-- Desktop nav: main links + config dropdown -->

@@ -3,8 +3,8 @@
     <header class="border-b border-slate-200 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-14 sm:h-16">
-          <router-link to="/" class="flex items-center gap-2">
-            <span class="font-display font-bold text-lg sm:text-xl text-primary-600">EduPlatform</span>
+          <router-link to="/" class="flex items-center hover:opacity-90 transition-opacity">
+            <img src="/logo.svg" alt="EduPlatform" class="h-8 sm:h-9 w-auto max-w-[200px]" />
           </router-link>
           <nav class="flex items-center gap-4">
             <LanguageSwitcher />

@@ -25,11 +25,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <router-link
-              to="/"
-              class="font-display font-bold text-lg sm:text-xl text-primary-600 hover:text-primary-700 shrink-0"
-            >
-              EduPlatform
+            <router-link to="/" class="shrink-0 hover:opacity-90 transition-opacity">
+              <img src="/logo.svg" alt="EduPlatform" class="h-8 sm:h-9 w-auto max-w-[200px]" />
             </router-link>
             <div class="flex-1 min-w-0 max-w-xl hidden sm:block">
               <SearchBar v-model="searchQuery" />
